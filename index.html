@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STK Studio | Cuestionario Detallado de Interiorismo</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías editoriales -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: {
+              dark: '#4B5B3B',
+              mid: '#667752',
+              soft: '#F4F6F1',
+              border: '#CBD3C2'
+            },
+            wine: '#7B1818',
+            ink: '#1F2937'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #EFF1EC;
+      color: #1F2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .step-section { display: none; animation: fadeIn 0.25s ease forwards; }
+    .step-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Casillas y radios CIRCULARES institucionales que se rellenan */
+    .stk-check, .stk-radio {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border: 2px solid #4B5B3B;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .stk-check:hover, .stk-radio:hover {
+      box-shadow: 0 0 0 3px rgba(75, 91, 59, 0.16);
+    }
+    .stk-check:checked, .stk-radio:checked {
+      background-color: #4B5B3B;
+      border-color: #4B5B3B;
+    }
+    .stk-check:checked::after {
+      content: "✓";
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .stk-radio:checked::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+    }
+    .doc-input {
+      background-color: #E5E7EB;
+      border-bottom: 1.5px solid #9CA3AF;
+      padding: 4px 8px;
+      font-size: 0.8125rem;
+      width: 100%;
+      transition: all 0.15s ease;
+      border-radius: 2px 2px 0 0;
+    }
+    .doc-input:focus {
+      outline: none;
+      background-color: #FFFFFF;
+      border-bottom-color: #4B5B3B;
+      box-shadow: 0 1px 0 0 #4B5B3B;
+    }
+    .doc-input[readonly] {
+      background-color: #F4F6F1;
+      color: #4B5B3B;
+      font-weight: 700;
+      border-bottom-color: #4B5B3B;
+      cursor: default;
+    }
+    .doc-table td, .doc-table th {
+      border: 1px solid #CBD3C2;
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+    .swatch-btn {
+      transition: all 0.16s ease;
+    }
+    .swatch-btn.selected {
+      outline: 2.5px solid #4B5B3B;
+      outline-offset: 1px;
+      background-color: #F4F6F1;
+      box-shadow: 0 2px 8px rgba(75, 91, 59, 0.25);
+      z-index: 2;
+    }
+    .swatch-circle-indicator {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background-color: rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: transparent;
+      transition: all 0.16s ease;
+    }
+    .swatch-btn.selected .swatch-circle-indicator {
+      background-color: #4B5B3B;
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+    .harmony-btn.active {
+      background-color: #4B5B3B;
+      color: #FFFFFF;
+      border-color: #4B5B3B;
+    }
+    .section-banner {
+      background-color: #4B5B3B;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.8125rem;
+      letter-spacing: 0.04em;
+      padding: 8px 14px;
+      text-transform: uppercase;
+    }
+    .sub-heading {
+      color: #4B5B3B;
+      font-weight: 700;
+      font-size: 0.875rem;
+      border-bottom: 1.5px solid #4B5B3B;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 1024px) {
+      .grid-cols-16 { grid-template-columns: repeat(16, minmax(0, 1fr)); }
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .grid-cols-16 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    }
+    @media (max-width: 639px) {
+      .grid-cols-16 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    #colorWheelCanvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F4F6F1; }
+    ::-webkit-scrollbar-thumb { background: #9CA88E; border-radius: 999px; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .doc-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-olive-border shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="openAdminModal()" aria-label="Logo SK" class="w-9 h-9 rounded-lg bg-olive-dark flex items-center justify-center text-white font-serif font-bold text-lg tracking-wider cursor-pointer hover:bg-olive-mid transition focus:outline-none">
+          SK
+        </button>
+        <div>
+          <div class="text-xs sm:text-sm font-bold text-ink leading-tight">
+            STUDIO KIREI <span class="text-olive-dark font-medium">| STK Studio</span>
+          </div>
+          <div class="text-[11px] text-gray-500">
+            Ing. Arq. Agustín Patraca Hernández &nbsp;•&nbsp; (56) 3140 7380
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="headerFolioBadge" class="hidden sm:inline-block text-[11px] font-mono font-bold text-wine bg-olive-soft border border-olive-border px-2.5 py-1 rounded-full">
+          Folio: STK-2026-0001
+        </span>
+        <span id="stepStatus" class="text-[11px] font-bold text-olive-dark bg-olive-soft border border-olive-border px-2.5 py-1 rounded-full">
+          Paso 0 de 6
+        </span>
+      </div>
+    </div>
+
+    <!-- Barra de progreso -->
+    <div class="w-full h-1.5 bg-olive-soft">
+      <div id="progressBar" class="h-full bg-olive-dark transition-all duration-300" style="width: 14%;"></div>
+    </div>
+
+    <!-- Navegación por pasos -->
+    <nav class="max-w-6xl mx-auto px-4 py-2 overflow-x-auto flex items-center gap-1.5 text-xs" id="stepNav">
+      <button type="button" onclick="goToStep(0)" data-step="0" class="nav-pill whitespace-nowrap px-3 py-1 rounded-full font-semibold bg-olive-dark text-white">0. Portada</button>
+      <button type="button" onclick="goToStep(1)" data-step="1" class="nav-pill whitespace-nowrap px-3 py-1 rounded-full font-medium bg-olive-soft text-olive-dark hover:bg-olive-border/50">1. Datos & Propiedad</button>
+      <button type="button" onclick="goToStep(2)" data-step="2" class="nav-pill whitespace-nowrap px-3 py-1 rounded-full font-medium bg-olive-soft text-olive-dark hover:bg-olive-border/50">2. Programa & Estructura</button>
+      <button type="button" onclick="goToStep(3)" data-step="3" class="nav-pill whitespace-nowrap px-3 py-1 rounded-full font-medium bg-olive-soft text-olive-dark hover:bg-olive-border/50">3. Proyecto & Mejoras</button>
+      <button type="button" onclick="goToStep(4)" data-step="4" class="nav-pill whitespace-nowrap px-3 py-1 rounded-full font-medium bg-olive-soft text-olive-dark hover:bg-olive-border/50">4. Diseño & Acabados</button>
+      <button type="button" onclick="goToStep(5)" data-step="5" class="nav-pill whitespace-nowrap px-3 py-1 rounded-full font-medium bg-olive-soft text-olive-dark hover:bg-olive-border/50">5. Paletas & Círculo Cromático</button>
+      <button type="button" onclick="goToStep(6)" data-step="6" class="nav-pill whitespace-nowrap px-3 py-1 rounded-full font-medium bg-olive-soft text-olive-dark hover:bg-olive-border/50">6. Confirmación</button>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-6 pb-28">
+    <form id="stkForm" novalidate>
+
+      <!-- ==================== PASO 0: PORTADA (SIN FECHA FIJA, MUNICIPIO NI ESTADO) ==================== -->
+      <section class="step-section active" data-step="0">
+        <div class="doc-sheet bg-white rounded-xl border border-olive-border shadow-md p-6 sm:p-12 md:p-14 min-h-[640px] flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-10 pb-6 border-b border-olive-border">
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold tracking-tight text-black leading-tight uppercase">
+                  STUDIO<br>KIREI<br>INGENIERÍA Y ARQUITECTURA
+                </div>
+              </div>
+              <div class="text-left sm:text-right text-xs text-olive-dark font-medium space-y-1">
+                <div class="inline-flex items-center gap-1.5 bg-olive-soft border border-olive-border px-3 py-1 rounded-full">
+                  <span>Folio asignado:</span>
+                  <span id="coverFolio" class="font-mono font-bold text-wine">STK-2026-0001</span>
+                </div>
+                <div id="coverDate" class="text-gray-600 pr-1"></div>
+              </div>
+            </div>
+
+            <div class="space-y-4 mb-10 text-sm sm:text-base font-bold text-black">
+              <p>Presente. -</p>
+              <p>A quien corresponda</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm sm:text-[15px] leading-relaxed text-black">
+              <div class="space-y-5">
+                <p>
+                  Agradeciendo de antemano la atenta invitación y la confianza depositada en nuestro equipo, adjunto encontrará el
+                  <strong class="text-wine">Cuestionario de Gustos, Preferencias, Espacios y Catálogo de Paletas de Colores Interactivas</strong>,
+                  diseñado para conocer a detalle sus necesidades funcionales, estilo de vida, preferencias estéticas, selección cromática y lineamientos generales de distribución, estructura y plafones.
+                </p>
+                <p class="font-bold italic">
+                  Sus respuestas nos permitirán integrar una propuesta arquitectónica y de interiorismo a
+                </p>
+              </div>
+              <div class="space-y-5">
+                <p class="font-bold italic">
+                  la medida, con alcances claros y coherentes con los espacios solicitados.
+                </p>
+                <p class="font-bold italic">
+                  Agradezco su atención y quedo a sus órdenes para cualquier comentario o aclaración. Saludos cordiales.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-16 text-right space-y-2">
+              <p class="text-sm font-bold underline">Atentamente</p>
+              <p class="text-sm sm:text-base font-bold tracking-wide">
+                ING.ARQ. <span class="text-wine">(AGUSTIN PATRACA HERNÁNDEZ)</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-10 mt-10 border-t border-gray-200 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-2 text-xs text-wine">
+            <div class="font-bold">Ing.Arq. Agustin Patraca Hernández</div>
+            <div class="text-right">
+              <div>Tel: (56) 3140 7380</div>
+              <div>arquitecturastudiok@gmail.com</div>
+              <div class="font-serif text-sm font-semibold">Página 1 de 15</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PASO 1: DATOS GENERALES + SECCIÓN 1 ==================== -->
+      <section class="step-section" data-step="1">
+        <div class="doc-sheet bg-white rounded-xl border border-olive-border shadow-md p-4 sm:p-8 space-y-5">
+
+          <div class="grid grid-cols-1 md:grid-cols-12 rounded-sm overflow-hidden border border-olive-dark">
+            <div class="md:col-span-8 bg-olive-dark text-white p-4 sm:p-5 flex flex-col justify-center">
+              <div class="text-xs sm:text-sm font-bold tracking-wide uppercase">STK STUDIO INGENIERÍA Y ARQUITECTURA</div>
+              <div class="text-sm sm:text-base font-extrabold tracking-wide uppercase leading-snug mt-0.5">
+                CUESTIONARIO DETALLADO DE DATOS, ESPACIOS,<br>ESTRUCTURA, PLAFONES E INTERIORISMO
+              </div>
+            </div>
+            <div class="md:col-span-4 bg-olive-mid text-white p-4 flex flex-col justify-between text-right text-xs sm:text-sm">
+              <div class="font-medium break-all">arquitecturastudiok@gmail.com</div>
+              <div class="space-y-2 mt-3">
+                <div class="flex items-center justify-end gap-1.5">
+                  <span>Fecha (auto):</span>
+                  <input type="text" name="fechaRegistro" id="fechaRegistro" readonly class="w-28 bg-white/25 border-b border-white text-center text-white font-mono text-xs py-0.5 focus:outline-none">
+                </div>
+                <div class="flex items-center justify-end gap-1.5">
+                  <span>Folio (auto):</span>
+                  <input type="text" name="folio" id="folioInput" readonly class="w-32 bg-white/25 border-b border-white text-center text-white font-mono font-bold text-xs py-0.5 focus:outline-none">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm italic text-gray-600 px-1">
+            Instrucciones: Tómese unos minutos para completar la información solicitada. Haga clic en los círculos para seleccionar sus opciones y complete los campos. La fecha y el folio se asignan automáticamente. Toda la información es confidencial.
+          </p>
+
+          <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+            <tr class="bg-olive-soft">
+              <td class="w-1/2">
+                <label class="block font-bold text-olive-dark mb-1">Nombre del proyecto: <span class="text-wine">*</span></label>
+                <input type="text" name="nombreProyecto" required class="doc-input" placeholder="Escriba el nombre del proyecto">
+              </td>
+              <td class="w-1/2">
+                <label class="block font-bold text-olive-dark mb-1">Teléfono / WhatsApp: <span class="text-wine">*</span></label>
+                <input type="tel" name="telefono" required class="doc-input" placeholder="(55) 0000 0000">
+              </td>
+            </tr>
+            <tr class="bg-white">
+              <td>
+                <label class="block font-bold text-olive-dark mb-1">Dirección del proyecto:</label>
+                <input type="text" name="direccionProyecto" class="doc-input" placeholder="Calle, número, colonia">
+              </td>
+              <td>
+                <label class="block font-bold text-olive-dark mb-1">Encargado de las llaves de la propiedad:</label>
+                <input type="text" name="encargadoLlaves" class="doc-input" placeholder="Nombre y contacto">
+              </td>
+            </tr>
+          </table>
+
+          <div class="section-banner">SECCIÓN 1 | INFORMACIÓN DE LA PROPIEDAD Y CONTEXTO FAMILIAR</div>
+
+          <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+            <tr class="bg-olive-soft">
+              <td class="w-1/3">
+                <label class="block font-bold text-olive-dark mb-1">Antigüedad de la propiedad:</label>
+                <input type="text" name="antiguedad" class="doc-input" placeholder="Ej. 10 años">
+              </td>
+              <td class="w-1/3">
+                <label class="block font-bold text-olive-dark mb-1">N° Habitaciones:</label>
+                <input type="number" name="numHabitaciones" min="0" class="doc-input">
+              </td>
+              <td class="w-1/3">
+                <label class="block font-bold text-olive-dark mb-1">N° Baños:</label>
+                <input type="number" name="numBanos" min="0" step="0.5" class="doc-input">
+              </td>
+            </tr>
+            <tr class="bg-white">
+              <td>
+                <label class="block font-bold text-olive-dark mb-1">M² cubiertos:</label>
+                <input type="number" name="m2Cubiertos" min="0" class="doc-input">
+              </td>
+              <td>
+                <label class="block font-bold text-olive-dark mb-1">M² totales construidos:</label>
+                <input type="number" name="m2Totales" min="0" class="doc-input">
+              </td>
+              <td>
+                <div class="font-bold text-olive-dark mb-1.5">¿Ha estado viviendo en esta casa / apartamento?</div>
+                <div class="flex items-center gap-4">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="haVivido" value="Sí" class="stk-radio"><span>Sí</span></label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="haVivido" value="No" class="stk-radio"><span>No</span></label>
+                </div>
+              </td>
+            </tr>
+            <tr class="bg-olive-soft">
+              <td>
+                <label class="block font-bold text-olive-dark mb-1">Fecha de finalización del edificio:</label>
+                <input type="date" name="fechaFinalizacion" class="doc-input">
+              </td>
+              <td>
+                <label class="block font-bold text-olive-dark mb-1">Fecha límite para la primera presentación:</label>
+                <input type="date" name="fechaPresentacion" class="doc-input">
+              </td>
+              <td>
+                <label class="block font-bold text-olive-dark mb-1">Presupuesto del Proyecto ($):</label>
+                <div class="flex items-center gap-1">
+                  <span class="font-bold text-olive-dark">$</span>
+                  <input type="text" name="presupuesto" class="doc-input" placeholder="0.00 MXN">
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1">1.1 Calidad deseada:</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+              <tr class="bg-olive-soft">
+                <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="calidad" value="Mediana/Estándar (Sin marcas)" class="stk-radio"><span>Mediana/Estándar (Sin marcas)</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="calidad" value="Alta gama (marcas y a medida)" class="stk-radio"><span>Alta gama (marcas y a medida)</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="calidad" value="Mix 1&2" class="stk-radio"><span>Mix 1&amp;2</span></label></td>
+              </tr>
+            </table>
+          </div>
+
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1">1.2 Cuál de los siguientes aspectos son los más importantes:</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+              <tr class="bg-white">
+                <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="aspectosImportantes" value="El estilo de la propiedad" class="stk-check"><span>El estilo de la propiedad</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="aspectosImportantes" value="Funcionalidad / Practicidad" class="stk-check"><span>Funcionalidad / Practicidad</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="aspectosImportantes" value="Una casa orientada a entretener a los invitados" class="stk-check"><span>Una casa orientada a entretener a los invitados</span></label></td>
+              </tr>
+            </table>
+          </div>
+
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1">1.3 Cuál es el propósito para su hogar:</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+              <tr class="bg-olive-soft">
+                <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="proposito" value="Vacacional" class="stk-radio"><span>Vacacional</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="proposito" value="Alquiler" class="stk-radio"><span>Alquiler</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="proposito" value="Casa privada" class="stk-radio"><span>Casa privada</span></label></td>
+              </tr>
+            </table>
+          </div>
+
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1">1.4 Qué te gustaría lograr con la decoración:</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+              <tr class="bg-white">
+                <td class="w-1/3"><label class="inline-flex items-start gap-2 cursor-pointer"><input type="checkbox" name="lograrDecoracion" value="Un resultado elegante para hacer una declaración" class="stk-check mt-0.5"><span>Un resultado elegante para hacer una declaración</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-start gap-2 cursor-pointer"><input type="checkbox" name="lograrDecoracion" value="Una cómoda y acogedora sensación de hogar" class="stk-check mt-0.5"><span>Una cómoda y acogedora sensación de hogar</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-start gap-2 cursor-pointer"><input type="checkbox" name="lograrDecoracion" value="Un lugar funcional y atractivo para quedarse" class="stk-check mt-0.5"><span>Un lugar funcional y atractivo para quedarse</span></label></td>
+              </tr>
+            </table>
+          </div>
+
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1">1.5 Consideraciones especiales (marque las que correspondan):</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+              <tr class="bg-olive-soft">
+                <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="consideraciones" value="Discapacitados" class="stk-check"><span>Discapacitados</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-start gap-2 cursor-pointer"><input type="checkbox" name="consideraciones" value="¿Niños pequeños o ancianos en el hogar?" class="stk-check mt-0.5"><span>¿Niños pequeños o ancianos en el hogar?</span></label></td>
+                <td class="w-1/3">
+                  <div class="flex items-center gap-2">
+                    <input type="checkbox" name="consideraciones" value="Otros" class="stk-check">
+                    <span class="font-medium">Otros:</span>
+                    <input type="text" name="consideracionesOtros" class="doc-input flex-1">
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="pt-3 space-y-4">
+            <div class="sub-heading">Contexto Familiar y Vivencial</div>
+
+            <div class="space-y-2 text-xs sm:text-sm">
+              <div class="font-bold text-ink">1.6 ¿Cuántas personas habitarán la vivienda actualmente y a futuro?</div>
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pl-2">
+                <div class="flex items-center gap-2">
+                  <span>Número actual:</span>
+                  <input type="number" name="habitantesActuales" min="1" class="doc-input w-20">
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                  <span>¿Planea crecer la familia o recibir familiares permanentes?</span>
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="crecerFamilia" value="Sí" class="stk-radio"><span>Sí</span></label>
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="crecerFamilia" value="No" class="stk-radio"><span>No</span></label>
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="crecerFamilia" value="Tal vez" class="stk-radio"><span>Tal vez</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="font-bold text-xs sm:text-sm text-ink mb-1">1.7 Tipo de familia o grupo que habitará la casa:</div>
+              <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+                <tr class="bg-olive-soft">
+                  <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="tipoFamilia" value="Pareja joven sin hijos" class="stk-check"><span>Pareja joven sin hijos</span></label></td>
+                  <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="tipoFamilia" value="Familia nuclear (padres e hijos)" class="stk-check"><span>Familia nuclear (padres e hijos)</span></label></td>
+                  <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="tipoFamilia" value="Familia extensa (abuelos/otros)" class="stk-check"><span>Familia extensa (abuelos/otros)</span></label></td>
+                </tr>
+                <tr class="bg-white">
+                  <td><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="tipoFamilia" value="Persona sola" class="stk-check"><span>Persona sola</span></label></td>
+                  <td><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="tipoFamilia" value="Adultos mayores" class="stk-check"><span>Adultos mayores</span></label></td>
+                  <td>
+                    <div class="flex items-center gap-2">
+                      <input type="checkbox" name="tipoFamilia" value="Roomies / Otro" class="stk-check">
+                      <span>Roomies / Otro:</span>
+                      <input type="text" name="tipoFamiliaOtro" class="doc-input flex-1">
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+
+            <div>
+              <label class="block font-bold text-xs sm:text-sm text-ink mb-1">1.8 Edades, ocupaciones, horarios principales y hobbies que requieran espacio propio:</label>
+              <textarea name="edadesHobbies" rows="2" class="doc-input"></textarea>
+            </div>
+
+            <div class="space-y-2 text-xs sm:text-sm">
+              <div class="font-bold text-ink">1.9 Mascotas:</div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pl-2">
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="mascotas" value="Sí" onchange="toggleEl('mascotasDetail', true)" class="stk-radio"><span>Sí</span></label>
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="mascotas" value="No" onchange="toggleEl('mascotasDetail', false)" class="stk-radio"><span>No</span></label>
+                <div id="mascotasDetail" class="flex flex-wrap items-center gap-x-4 gap-y-2 opacity-40 pointer-events-none transition-opacity">
+                  <span class="font-semibold">Tipo:</span>
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" name="mascotaTipo" value="Perro(s)" class="stk-check"><span>Perro(s):</span><input type="number" name="cantPerros" min="0" class="doc-input w-14"></label>
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" name="mascotaTipo" value="Gato(s)" class="stk-check"><span>Gato(s):</span><input type="number" name="cantGatos" min="0" class="doc-input w-14"></label>
+                  <span class="font-semibold">Tamaño:</span>
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" name="mascotaTamano" value="Chico" class="stk-check"><span>Chico</span></label>
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" name="mascotaTamano" value="Med." class="stk-check"><span>Med.</span></label>
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" name="mascotaTamano" value="Grande" class="stk-check"><span>Grande</span></label>
+                  <span class="font-semibold">¿Espacio especial?</span>
+                  <label class="inline-flex items-center gap-1"><input type="radio" name="mascotaEspacio" value="Sí" class="stk-radio"><span>Sí</span></label>
+                  <label class="inline-flex items-center gap-1"><input type="radio" name="mascotaEspacio" value="No" class="stk-radio"><span>No</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="font-bold text-xs sm:text-sm text-ink mb-1">1.10 Convivencia diaria, visitas, limpieza y vehículos:</div>
+              <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+                <tr class="bg-olive-soft">
+                  <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="convivencia" value="Comemos juntos diario" class="stk-check"><span>Comemos juntos diario</span></label></td>
+                  <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="convivencia" value="Horarios independientes" class="stk-check"><span>Horarios independientes</span></label></td>
+                  <td class="w-1/3"><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="convivencia" value="Reuniones fin de semana" class="stk-check"><span>Reuniones fin de semana</span></label></td>
+                </tr>
+                <tr class="bg-white">
+                  <td><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="convivencia" value="Lavado en casa / tendedero" class="stk-check"><span>Lavado en casa / tendedero</span></label></td>
+                  <td><label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="convivencia" value="Personal de limpieza ext." class="stk-check"><span>Personal de limpieza ext.</span></label></td>
+                  <td>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span>Autos:</span><input type="text" name="numAutos" class="doc-input w-14">
+                      <span>/ Motos:</span><input type="text" name="numMotos" class="doc-input w-14">
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-200 flex justify-between text-xs text-wine">
+            <span class="font-bold">Ing.Arq. Agustin Patraca Hernández</span>
+            <span>Tel: (56) 3140 7380 &nbsp;|&nbsp; Página 2–3 de 15</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PASO 2: SECCIÓN 2 ==================== -->
+      <section class="step-section" data-step="2">
+        <div class="doc-sheet bg-white rounded-xl border border-olive-border shadow-md p-4 sm:p-8 space-y-5">
+          <div class="section-banner">SECCIÓN 2 | PROGRAMA ARQUITECTÓNICO, ESTRUCTURA, PLAFONES E INSTALACIONES</div>
+
+          <div>
+            <div class="sub-heading">A. Espacios Básicos y Proporción</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+              <tr class="bg-olive-soft">
+                <td class="w-1/4"><label class="font-bold text-olive-dark block mb-1">Recámaras:</label><input type="text" name="espRecamaras" class="doc-input"></td>
+                <td class="w-1/4"><label class="font-bold text-olive-dark block mb-1">Baños completos:</label><input type="text" name="espBanosComp" class="doc-input"></td>
+                <td class="w-1/4"><label class="font-bold text-olive-dark block mb-1">Medios baños:</label><input type="text" name="espMediosBanos" class="doc-input"></td>
+                <td class="w-1/4">
+                  <div class="font-bold text-olive-dark mb-1.5">Vestidor / Clóset:</div>
+                  <div class="flex flex-wrap gap-3">
+                    <label class="inline-flex items-center gap-1"><input type="checkbox" name="espVestidor" value="Vest." class="stk-check"><span>Vest.</span></label>
+                    <label class="inline-flex items-center gap-1"><input type="checkbox" name="espVestidor" value="Clóset" class="stk-check"><span>Clóset</span></label>
+                  </div>
+                </td>
+              </tr>
+              <tr class="bg-white">
+                <td><label class="font-bold text-olive-dark block mb-1">Sala / Estar:</label><input type="text" name="espSala" class="doc-input"></td>
+                <td><label class="font-bold text-olive-dark block mb-1">Comedor:</label><input type="text" name="espComedor" class="doc-input"></td>
+                <td>
+                  <div class="font-bold text-olive-dark mb-1.5">Cocina:</div>
+                  <div class="flex flex-wrap gap-3">
+                    <label class="inline-flex items-center gap-1"><input type="checkbox" name="espCocina" value="Abierta" class="stk-check"><span>Abierta</span></label>
+                    <label class="inline-flex items-center gap-1"><input type="checkbox" name="espCocina" value="Cerrada" class="stk-check"><span>Cerrada</span></label>
+                  </div>
+                </td>
+                <td>
+                  <div class="font-bold text-olive-dark mb-1.5">Estudio / Office:</div>
+                  <div class="flex gap-3">
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espEstudio" value="Sí" class="stk-radio"><span>Sí</span></label>
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espEstudio" value="No" class="stk-radio"><span>No</span></label>
+                  </div>
+                </td>
+              </tr>
+              <tr class="bg-olive-soft">
+                <td>
+                  <div class="font-bold text-olive-dark mb-1.5">Cuarto de TV:</div>
+                  <div class="flex gap-3">
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espCuartoTV" value="Sí" class="stk-radio"><span>Sí</span></label>
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espCuartoTV" value="No" class="stk-radio"><span>No</span></label>
+                  </div>
+                </td>
+                <td>
+                  <div class="font-bold text-olive-dark mb-1.5">Área de lavado:</div>
+                  <div class="flex flex-wrap gap-2">
+                    <label class="inline-flex items-center gap-1"><input type="checkbox" name="espLavado" value="PB" class="stk-check"><span>PB</span></label>
+                    <label class="inline-flex items-center gap-1"><input type="checkbox" name="espLavado" value="PA" class="stk-check"><span>PA</span></label>
+                    <label class="inline-flex items-center gap-1"><input type="checkbox" name="espLavado" value="Azotea" class="stk-check"><span>Azotea</span></label>
+                  </div>
+                </td>
+                <td>
+                  <div class="font-bold text-olive-dark mb-1.5">Jardín / Terraza:</div>
+                  <div class="flex gap-3">
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espJardin" value="Sí" class="stk-radio"><span>Sí</span></label>
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espJardin" value="No" class="stk-radio"><span>No</span></label>
+                  </div>
+                </td>
+                <td>
+                  <div class="font-bold text-olive-dark mb-1.5">Roof Garden:</div>
+                  <div class="flex gap-3">
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espRoof" value="Sí" class="stk-radio"><span>Sí</span></label>
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espRoof" value="No" class="stk-radio"><span>No</span></label>
+                  </div>
+                </td>
+              </tr>
+              <tr class="bg-white">
+                <td>
+                  <div class="font-bold text-olive-dark mb-1.5">Alberca / Jacuzzi:</div>
+                  <div class="flex gap-3">
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espAlberca" value="Sí" class="stk-radio"><span>Sí</span></label>
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espAlberca" value="No" class="stk-radio"><span>No</span></label>
+                  </div>
+                </td>
+                <td>
+                  <div class="font-bold text-olive-dark mb-1.5">Bodega / Alacena:</div>
+                  <div class="flex gap-3">
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espBodega" value="Sí" class="stk-radio"><span>Sí</span></label>
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espBodega" value="No" class="stk-radio"><span>No</span></label>
+                  </div>
+                </td>
+                <td>
+                  <div class="font-bold text-olive-dark mb-1.5">Cuarto de servicio:</div>
+                  <div class="flex gap-3">
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espServicio" value="Sí" class="stk-radio"><span>Sí</span></label>
+                    <label class="inline-flex items-center gap-1"><input type="radio" name="espServicio" value="No" class="stk-radio"><span>No</span></label>
+                  </div>
+                </td>
+                <td><label class="font-bold text-olive-dark block mb-1">Estacionamientos:</label><input type="text" name="espEstacionamientos" class="doc-input"></td>
+              </tr>
+            </table>
+          </div>
+
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1">2.1 Distribución, tamaño, ventanas y puertas:</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+              <tr class="bg-olive-soft">
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="distribucion" value="Áreas sociales abiertas" class="stk-check"><span>Áreas sociales abiertas</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="distribucion" value="Semi-abiertas (celosías)" class="stk-check"><span>Semi-abiertas (celosías)</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="distribucion" value="Cerradas e independientes" class="stk-check"><span>Cerradas e independientes</span></label></td>
+              </tr>
+              <tr class="bg-white">
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="distribucion" value="Espacios justos y funcionales" class="stk-check"><span>Espacios justos y funcionales</span></label></td>
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="distribucion" value="Amplios con áreas libres" class="stk-check"><span>Amplios con áreas libres</span></label></td>
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="distribucion" value="Ventanales piso a techo" class="stk-check"><span>Ventanales piso a techo</span></label></td>
+              </tr>
+              <tr class="bg-olive-soft">
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="distribucion" value="Ventanas medianas" class="stk-check"><span>Ventanas medianas</span></label></td>
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="distribucion" value="Puertas grandes/monumentales" class="stk-check"><span>Puertas grandes/monumentales</span></label></td>
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="distribucion" value="Corredizas / ocultas" class="stk-check"><span>Corredizas / ocultas</span></label></td>
+              </tr>
+            </table>
+          </div>
+
+          <div>
+            <div class="sub-heading">B. Estructura, Sistemas Constructivos y Alturas</div>
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1">2.2 Sistema estructural principal preferido o existente:</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm mb-3">
+              <tr class="bg-olive-soft">
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="sistemaEstructural" value="Muros de carga (tabique/block)" class="stk-check"><span>Muros de carga (tabique/block)</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="sistemaEstructural" value="Marcos de concreto armado" class="stk-check"><span>Marcos de concreto armado</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="sistemaEstructural" value="Estructura metálica (acero)" class="stk-check"><span>Estructura metálica (acero)</span></label></td>
+              </tr>
+              <tr class="bg-white">
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="sistemaEstructural" value="Sistema mixto (acero + concreto)" class="stk-check"><span>Sistema mixto (acero + concreto)</span></label></td>
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="sistemaEstructural" value="Losa maciza" class="stk-check"><span>Losa maciza</span></label></td>
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="sistemaEstructural" value="Losa reticular / vigueta y bovedilla" class="stk-check"><span>Losa reticular / vigueta y bovedilla</span></label></td>
+              </tr>
+            </table>
+
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1">2.3 Elementos estructurales aparentes deseados:</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm mb-3">
+              <tr class="bg-olive-soft">
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="elementosAparentes" value="Vigas de acero aparentes" class="stk-check"><span>Vigas de acero aparentes</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="elementosAparentes" value="Columnas de concreto aparente" class="stk-check"><span>Columnas de concreto aparente</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="elementosAparentes" value="Muros de concreto aparente" class="stk-check"><span>Muros de concreto aparente</span></label></td>
+              </tr>
+              <tr class="bg-white">
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="elementosAparentes" value="Trabes / vigas de madera" class="stk-check"><span>Trabes / vigas de madera</span></label></td>
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="elementosAparentes" value="Celosías estructurales" class="stk-check"><span>Celosías estructurales</span></label></td>
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="elementosAparentes" value="Todo oculto con acabados" class="stk-check"><span>Todo oculto con acabados</span></label></td>
+              </tr>
+            </table>
+
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1">2.4 Altura libre interior y dobles alturas:</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+              <tr class="bg-olive-soft">
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="alturaLibre" value="Estándar (2.40 – 2.70 m)" class="stk-check"><span>Estándar (2.40 – 2.70 m)</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="alturaLibre" value="Generosa (2.80 – 3.00 m)" class="stk-check"><span>Generosa (2.80 – 3.00 m)</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="alturaLibre" value="Doble altura en sala / vestíbulo" class="stk-check"><span>Doble altura en sala / vestíbulo</span></label></td>
+              </tr>
+            </table>
+          </div>
+
+          <div>
+            <div class="sub-heading">C. Plafones, Falsos Techos y Diseño de Iluminación</div>
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1">2.5 Tipo de plafón / techo interior deseado:</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm mb-3">
+              <tr class="bg-olive-soft">
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="tipoPlafon" value="Losa aparente / yeso liso" class="stk-check"><span>Losa aparente / yeso liso</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="tipoPlafon" value="Plafón corrido de tablaroca" class="stk-check"><span>Plafón corrido de tablaroca</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="tipoPlafon" value="Plafón con cajillos perimetrales" class="stk-check"><span>Plafón con cajillos perimetrales</span></label></td>
+              </tr>
+              <tr class="bg-white">
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="tipoPlafon" value="Plafón con tiras LED indirectas" class="stk-check"><span>Plafón con tiras LED indirectas</span></label></td>
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="tipoPlafon" value="Plafón con lambrín de madera" class="stk-check"><span>Plafón con lambrín de madera</span></label></td>
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="tipoPlafon" value="Plafón acústico / registrable" class="stk-check"><span>Plafón acústico / registrable</span></label></td>
+              </tr>
+            </table>
+
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1">2.6 ¿Se necesita iluminación adicional? Seleccione ubicaciones:</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+              <tr class="bg-olive-soft">
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="ilumAdicional" value="Baños" class="stk-check"><span>Baños</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="ilumAdicional" value="Comedor" class="stk-check"><span>Comedor</span></label></td>
+                <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="ilumAdicional" value="Habitaciones niños" class="stk-check"><span>Habitaciones niños</span></label></td>
+              </tr>
+              <tr class="bg-white">
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="ilumAdicional" value="Oficina" class="stk-check"><span>Oficina</span></label></td>
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="ilumAdicional" value="Dormitorios" class="stk-check"><span>Dormitorios</span></label></td>
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="ilumAdicional" value="Cocina" class="stk-check"><span>Cocina</span></label></td>
+              </tr>
+              <tr class="bg-olive-soft">
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="ilumAdicional" value="Pasillos" class="stk-check"><span>Pasillos</span></label></td>
+                <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="ilumAdicional" value="Exteriores" class="stk-check"><span>Exteriores</span></label></td>
+                <td>
+                  <div class="flex items-center gap-2">
+                    <input type="checkbox" name="ilumAdicional" value="Otros" class="stk-check">
+                    <span>Otros:</span>
+                    <input type="text" name="ilumOtros" class="doc-input flex-1">
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="space-y-4">
+            <div class="sub-heading">D. Estilo de Vida, Intereses y Espacio de Oficina</div>
+            <div>
+              <label class="block font-bold text-xs sm:text-sm text-ink mb-1">2.7 ¿Tiene alguna colección, obra de arte, etc., que le gustaría exhibir? (Tipo y ubicación):</label>
+              <textarea name="colecciones" rows="2" class="doc-input"></textarea>
+            </div>
+            <div>
+              <label class="block font-bold text-xs sm:text-sm text-ink mb-1">2.8 ¿Algún miembro de la familia trabaja en casa? ¿Hay área designada o necesidades especiales (luz, insonorización, ordenadores)?</label>
+              <textarea name="trabajaCasa" rows="2" class="doc-input"></textarea>
+            </div>
+            <div>
+              <div class="font-bold text-xs sm:text-sm text-ink mb-1">2.9 Necesidades técnicas:</div>
+              <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+                <tr class="bg-olive-soft">
+                  <td class="w-1/3">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <input type="checkbox" name="tecnicas" value="TV/Smart TV" class="stk-check">
+                      <span>TV/Smart TV Tamaño:</span>
+                      <input type="text" name="tvTamano" class="doc-input w-20">
+                    </div>
+                  </td>
+                  <td class="w-1/3">
+                    <div class="space-y-1">
+                      <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="tecnicas" value="¿Dónde se necesitarán TV?" class="stk-check"><span>¿Dónde se necesitarán TV?:</span></label>
+                      <input type="text" name="tvDonde" class="doc-input">
+                    </div>
+                  </td>
+                  <td class="w-1/3">
+                    <div class="space-y-1">
+                      <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="tecnicas" value="Ordenadores" class="stk-check"><span>Ordenadores</span></label>
+                      <input type="text" name="ordenadoresDesc" class="doc-input">
+                    </div>
+                  </td>
+                </tr>
+                <tr class="bg-white">
+                  <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="tecnicas" value="Cine" class="stk-check"><span>Cine</span></label></td>
+                  <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="tecnicas" value="Wifi/DSL/Satélite" class="stk-check"><span>Wifi/DSL/Satélite</span></label></td>
+                  <td>
+                    <div class="flex items-center gap-1.5">
+                      <input type="checkbox" name="tecnicas" value="Sonido" class="stk-check">
+                      <span>Sonido</span>
+                      <input type="text" name="sonidoDesc" class="doc-input flex-1">
+                    </div>
+                  </td>
+                </tr>
+                <tr class="bg-olive-soft">
+                  <td colspan="3">
+                    <div class="flex items-center gap-2">
+                      <input type="checkbox" name="tecnicas" value="Otros" class="stk-check">
+                      <span>Otros:</span>
+                      <input type="text" name="tecnicasOtros" class="doc-input flex-1">
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div>
+              <div class="font-bold text-xs sm:text-sm text-ink mb-1">2.10 ¿Busca crear área de juego para niños? ¿Almacenamiento adicional?</div>
+              <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+                <tr class="bg-olive-soft">
+                  <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="juegoAlmac" value="Área de juego: Sí" class="stk-check"><span>Área de juego: Sí</span></label></td>
+                  <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="juegoAlmac" value="Mobiliario multiusos" class="stk-check"><span>Mobiliario multiusos</span></label></td>
+                  <td class="w-1/3"><label class="inline-flex items-center gap-2"><input type="checkbox" name="juegoAlmac" value="Almacenamiento en el armario" class="stk-check"><span>Almacenamiento en el armario</span></label></td>
+                </tr>
+                <tr class="bg-white">
+                  <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="juegoAlmac" value="Cojines para exteriores" class="stk-check"><span>Cojines para exteriores</span></label></td>
+                  <td><label class="inline-flex items-center gap-2"><input type="checkbox" name="juegoAlmac" value="Almacenamiento oculto" class="stk-check"><span>Almacenamiento oculto</span></label></td>
+                  <td>
+                    <div class="flex items-center gap-2">
+                      <input type="checkbox" name="juegoAlmac" value="Organizadores / Otros" class="stk-check">
+                      <span>Organizadores / Otros:</span>
+                      <input type="text" name="organizadoresOtros" class="doc-input flex-1">
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div>
+              <label class="block font-bold text-xs sm:text-sm text-ink mb-1">2.11 ¿Hay muebles, revestimientos de paredes o suelos que deban permanecer y ser trabajados en el nuevo plan?</label>
+              <textarea name="mueblesPermanecen" rows="2" class="doc-input"></textarea>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-200 flex justify-between text-xs text-wine">
+            <span class="font-bold">Ing.Arq. Agustin Patraca Hernández</span>
+            <span>Tel: (56) 3140 7380 &nbsp;|&nbsp; Página 4–5 de 15</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PASO 3: SECCIÓN 3 ==================== -->
+      <section class="step-section" data-step="3">
+        <div class="doc-sheet bg-white rounded-xl border border-olive-border shadow-md p-4 sm:p-8 space-y-5">
+          <div class="section-banner">SECCIÓN 3 | INFORMACIÓN DEL PROYECTO, HABITACIONES Y MEJORAS</div>
+
+          <div>
+            <label class="block font-bold text-xs sm:text-sm text-ink mb-1">3.1 Persona(s) responsable(s) de las decisiones del proyecto:</label>
+            <input type="text" name="responsableDecisiones" class="doc-input">
+          </div>
+
+          <div class="space-y-1.5 text-xs sm:text-sm">
+            <div class="font-bold text-ink">3.2 Acabado del proyecto y cronograma ideal:</div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pl-2">
+              <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="cronograma" value="Todo a la vez" class="stk-check"><span>Todo a la vez</span></label>
+              <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="cronograma" value="En etapas" class="stk-check"><span>En etapas:</span><input type="text" name="cronogramaEtapas" class="doc-input w-40"></label>
+              <span class="text-gray-400">|</span>
+              <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="cronograma" value="Durante 3 meses" class="stk-check"><span>Durante 3 meses</span></label>
+              <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="cronograma" value="3-6 meses" class="stk-check"><span>3-6 meses</span></label>
+              <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="cronograma" value="Otros" class="stk-check"><span>Otros:</span><input type="text" name="cronogramaOtros" class="doc-input w-28"></label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-xs sm:text-sm text-ink mb-1">3.3 ¿Está la propiedad en construcción y cuándo terminarán los trabajos? ¿Estarán los ocupantes en casa durante la instalación?</label>
+            <textarea name="construccion" rows="2" class="doc-input"></textarea>
+          </div>
+
+          <div>
+            <label class="block font-bold text-xs sm:text-sm text-ink mb-1">3.4 Prioridades del proyecto:</label>
+            <textarea name="prioridades" rows="2" class="doc-input"></textarea>
+          </div>
+
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1.5">3.5 Seleccione las habitaciones que se incluirán en el proyecto (si es por etapas, indique el orden numérico):</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm" id="habitacionesTable"></table>
+          </div>
+
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1.5">3.6 ¿Qué tipo de mejoras estás considerando? (Marque todas las que correspondan):</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm" id="mejorasTable"></table>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <div><label class="block font-bold text-xs sm:text-sm text-ink mb-1">3.7 ¿Cuál es su habitación favorita en la casa y por qué?</label><textarea name="habFavorita" rows="2" class="doc-input"></textarea></div>
+            <div><label class="block font-bold text-xs sm:text-sm text-ink mb-1">3.8 ¿Qué es lo que no le gusta de su actual hogar?</label><textarea name="noGustaHogar" rows="2" class="doc-input"></textarea></div>
+            <div><label class="block font-bold text-xs sm:text-sm text-ink mb-1">3.9 ¿Qué parte de su casa es la que más usa y cuál es la que menos usa?</label><textarea name="masMenosUsa" rows="2" class="doc-input"></textarea></div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-200 flex justify-between text-xs text-wine">
+            <span class="font-bold">Ing.Arq. Agustin Patraca Hernández</span>
+            <span>Tel: (56) 3140 7380 &nbsp;|&nbsp; Página 6–7 de 15</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PASO 4: SECCIÓN 4 ==================== -->
+      <section class="step-section" data-step="4">
+        <div class="doc-sheet bg-white rounded-xl border border-olive-border shadow-md p-4 sm:p-8 space-y-5">
+          <div class="section-banner">SECCIÓN 4 | PREFERENCIAS DETALLADAS DE DISEÑO, MATERIALES Y ACABADOS</div>
+
+          <div id="sec4TablesContainer" class="space-y-5"></div>
+
+          <div>
+            <label class="block font-bold text-xs sm:text-sm text-ink mb-1">4.5 ¿Hay colores que NO le gustan? / ¿Tiene un color en mente? Descríbalo:</label>
+            <textarea name="coloresNoGusta" rows="2" class="doc-input"></textarea>
+          </div>
+
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-ink mb-1">4.6 Preferencias de las camas:</div>
+            <table class="w-full border-collapse doc-table text-xs sm:text-sm">
+              <tr class="bg-olive-soft">
+                <td class="w-1/2">
+                  <span class="font-bold text-olive-dark mr-2">Altura:</span>
+                  <label class="inline-flex items-center gap-1 mr-3"><input type="radio" name="camaAltura" value="Baja (40-50 cm)" class="stk-radio"><span>Baja (40-50 cm)</span></label>
+                  <label class="inline-flex items-center gap-1 mr-3"><input type="radio" name="camaAltura" value="Media (50-60 cm)" class="stk-radio"><span>Media (50-60 cm)</span></label>
+                  <label class="inline-flex items-center gap-1"><input type="radio" name="camaAltura" value="Dura (60+ cm)" class="stk-radio"><span>Dura (60+ cm)</span></label>
+                </td>
+                <td class="w-1/2">
+                  <span class="font-bold text-olive-dark mr-2">Dureza:</span>
+                  <label class="inline-flex items-center gap-1 mr-3"><input type="radio" name="camaDureza" value="Blanda" class="stk-radio"><span>Blanda</span></label>
+                  <label class="inline-flex items-center gap-1 mr-3"><input type="radio" name="camaDureza" value="Media" class="stk-radio"><span>Media</span></label>
+                  <label class="inline-flex items-center gap-1"><input type="radio" name="camaDureza" value="Dura" class="stk-radio"><span>Dura</span></label>
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          <div id="sec4MaterialsContainer" class="space-y-5"></div>
+
+          <div class="p-3 bg-olive-soft border border-olive-border rounded text-xs sm:text-sm space-y-2">
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <div class="flex items-center gap-2"><span class="font-bold text-olive-dark">Persianas:</span>
+                <label class="inline-flex items-center gap-1"><input type="radio" name="persianasYN" value="SI" class="stk-radio"><span>SI</span></label>
+                <label class="inline-flex items-center gap-1"><input type="radio" name="persianasYN" value="NO" class="stk-radio"><span>NO</span></label>
+              </div>
+              <span class="text-olive-border hidden sm:inline">|</span>
+              <div class="flex items-center gap-2"><span class="font-bold text-olive-dark">Privacidad ventanas:</span>
+                <label class="inline-flex items-center gap-1"><input type="radio" name="privacidadYN" value="SI" class="stk-radio"><span>SI</span></label>
+                <label class="inline-flex items-center gap-1"><input type="radio" name="privacidadYN" value="NO" class="stk-radio"><span>NO</span></label>
+              </div>
+              <span class="text-olive-border hidden sm:inline">|</span>
+              <div class="flex items-center gap-2"><span class="font-bold text-olive-dark">Domótica:</span>
+                <label class="inline-flex items-center gap-1"><input type="radio" name="domoticaYN" value="SI" class="stk-radio"><span>SI</span></label>
+                <label class="inline-flex items-center gap-1"><input type="radio" name="domoticaYN" value="NO" class="stk-radio"><span>NO</span></label>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <div class="flex items-center gap-2"><span class="font-bold text-olive-dark">¿Necesita chimenea?</span>
+                <label class="inline-flex items-center gap-1"><input type="radio" name="chimeneaYN" value="SI" class="stk-radio"><span>SI</span></label>
+                <label class="inline-flex items-center gap-1"><input type="radio" name="chimeneaYN" value="NO" class="stk-radio"><span>NO</span></label>
+              </div>
+              <span class="text-olive-border hidden sm:inline">|</span>
+              <div class="flex items-center gap-2"><span class="font-bold text-olive-dark">Tipo:</span>
+                <label class="inline-flex items-center gap-1"><input type="radio" name="chimeneaTipo" value="BUTANO" class="stk-radio"><span>BUTANO</span></label>
+                <label class="inline-flex items-center gap-1"><input type="radio" name="chimeneaTipo" value="GAS" class="stk-radio"><span>GAS</span></label>
+                <label class="inline-flex items-center gap-1"><input type="radio" name="chimeneaTipo" value="LEÑA" class="stk-radio"><span>LEÑA</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-xs sm:text-sm text-ink mb-1">4.11 Notas o información adicional sobre sus preferencias:</label>
+            <textarea name="notasAdicionales" rows="3" class="doc-input"></textarea>
+          </div>
+
+          <div class="pt-4 border-t border-gray-200 flex justify-between text-xs text-wine">
+            <span class="font-bold">Ing.Arq. Agustin Patraca Hernández</span>
+            <span>Tel: (56) 3140 7380 &nbsp;|&nbsp; Página 8–9 de 15</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PASO 5: CATÁLOGO DE COLORES + CÍRCULO CROMÁTICO ADOBE ==================== -->
+      <section class="step-section" data-step="5">
+        <div class="doc-sheet bg-white rounded-xl border border-olive-border shadow-md p-4 sm:p-8 space-y-6">
+          <div class="section-banner flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>CATÁLOGO INTERACTIVO DE COLORES, MATRICES, TEMPERATURA Y CÍRCULO CROMÁTICO</span>
+            <span id="colorBadgeTop" class="bg-white/20 text-white px-2.5 py-0.5 rounded-full text-xs">0 tonos seleccionados</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-olive-soft border border-olive-border p-3 rounded">
+            <input type="text" id="colorSearch" oninput="renderAllPalettes(this.value)" placeholder="Buscar por nombre o código HEX (ej. Salvia, #556B2F)..." class="doc-input bg-white flex-1">
+            <button type="button" onclick="clearAllColors()" class="px-3 py-1.5 rounded-lg border border-olive-dark text-olive-dark text-xs font-semibold hover:bg-olive-dark hover:text-white transition">Limpiar selección</button>
+          </div>
+
+          <div id="selectedTray" class="flex flex-wrap gap-1.5 text-xs text-gray-500 min-h-[30px] p-2 border border-dashed border-olive-border rounded">
+            Aún no ha seleccionado colores del catálogo.
+          </div>
+
+          <!-- Todas las paletas (A-D, Degradados E-G, 72 Base, Matriz 144, Arquitectónicas C/D/E/F) -->
+          <div id="allPalettesContainer" class="space-y-7"></div>
+
+          <!-- H. Temperatura de Color e Iluminación Artificial -->
+          <div class="pt-4 border-t border-olive-border space-y-3">
+            <div class="sub-heading">H. Temperatura de Color e Iluminación Artificial</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <label class="cursor-pointer border border-olive-border rounded p-2.5 bg-olive-soft flex flex-col gap-2">
+                <div class="h-10 rounded" style="background:linear-gradient(135deg,#FFD28E,#FFB85C)"></div>
+                <div class="flex items-start gap-2"><input type="checkbox" name="tempLuz" value="Luz Muy Cálida (2700K) – Recámaras / salas" class="stk-check mt-0.5"><div><div class="font-bold text-ink">Luz Muy Cálida (2700K)</div><div class="text-gray-600">Recámaras / salas</div></div></div>
+              </label>
+              <label class="cursor-pointer border border-olive-border rounded p-2.5 bg-white flex flex-col gap-2">
+                <div class="h-10 rounded" style="background:linear-gradient(135deg,#FFE4B5,#FFD29D)"></div>
+                <div class="flex items-start gap-2"><input type="checkbox" name="tempLuz" value="Luz Cálida (3000K) – Comedor / pasillos" class="stk-check mt-0.5"><div><div class="font-bold text-ink">Luz Cálida (3000K)</div><div class="text-gray-600">Comedor / pasillos</div></div></div>
+              </label>
+              <label class="cursor-pointer border border-olive-border rounded p-2.5 bg-olive-soft flex flex-col gap-2">
+                <div class="h-10 rounded" style="background:linear-gradient(135deg,#FFFDF5,#EFECE2)"></div>
+                <div class="flex items-start gap-2"><input type="checkbox" name="tempLuz" value="Luz Neutra (4000K) – Cocina / baños" class="stk-check mt-0.5"><div><div class="font-bold text-ink">Luz Neutra (4000K)</div><div class="text-gray-600">Cocina / baños</div></div></div>
+              </label>
+              <label class="cursor-pointer border border-olive-border rounded p-2.5 bg-white flex flex-col gap-2">
+                <div class="h-10 rounded" style="background:linear-gradient(135deg,#E8F4FF,#CDE5FF)"></div>
+                <div class="flex items-start gap-2"><input type="checkbox" name="tempLuz" value="Luz Fría (5000K-6000K) – Estudio / lavado" class="stk-check mt-0.5"><div><div class="font-bold text-ink">Luz Fría (5000K-6000K)</div><div class="text-gray-600">Estudio / lavado</div></div></div>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div><label class="block font-bold text-xs sm:text-sm text-ink mb-1">Colores que DEFINITIVAMENTE NO le gustan o desea evitar:</label><textarea name="coloresEvitarFinal" rows="2" class="doc-input"></textarea></div>
+            <div><label class="block font-bold text-xs sm:text-sm text-ink mb-1">Combinaciones favoritas o espacios específicos:</label><textarea name="combinacionesEspacios" rows="2" class="doc-input"></textarea></div>
+          </div>
+
+          <!-- ==================== CÍRCULO CROMÁTICO INTERACTIVO ESTILO ADOBE COLOR ==================== -->
+          <div class="pt-6 border-t-2 border-olive-dark space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="text-sm sm:text-base font-bold text-olive-dark uppercase tracking-wide">
+                  Círculo Cromático Interactivo — Generador de Armonías (Estilo Adobe Color)
+                </div>
+                <p class="text-xs text-gray-600">Arrastra los nodos en la rueda para crear tu combinación perfecta, elige una armonía y agrega los 5 tonos a tu cuestionario.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="randomizeWheel()" class="px-3 py-1.5 rounded-lg border border-olive-dark text-olive-dark text-xs font-semibold hover:bg-olive-soft transition">
+                  🎲 Generar aleatoriamente
+                </button>
+                <button type="button" onclick="addWheelPaletteToSelection()" class="px-3.5 py-1.5 rounded-lg bg-olive-dark text-white text-xs font-semibold hover:bg-olive-mid transition">
+                  + Agregar paleta a mi selección
+                </button>
+              </div>
+            </div>
+
+            <!-- Selector de armonías -->
+            <div class="flex flex-wrap gap-1.5" id="harmonySelector">
+              <button type="button" data-harmony="analogous" onclick="setHarmony('analogous')" class="harmony-btn active text-xs px-3 py-1.5 rounded-full border border-olive-border bg-white text-ink font-medium transition">Análogos</button>
+              <button type="button" data-harmony="monochromatic" onclick="setHarmony('monochromatic')" class="harmony-btn text-xs px-3 py-1.5 rounded-full border border-olive-border bg-white text-ink font-medium transition">Monocromático</button>
+              <button type="button" data-harmony="triad" onclick="setHarmony('triad')" class="harmony-btn text-xs px-3 py-1.5 rounded-full border border-olive-border bg-white text-ink font-medium transition">Tríada</button>
+              <button type="button" data-harmony="complementary" onclick="setHarmony('complementary')" class="harmony-btn text-xs px-3 py-1.5 rounded-full border border-olive-border bg-white text-ink font-medium transition">Complementarios</button>
+              <button type="button" data-harmony="split" onclick="setHarmony('split')" class="harmony-btn text-xs px-3 py-1.5 rounded-full border border-olive-border bg-white text-ink font-medium transition">Complementarios divididos</button>
+              <button type="button" data-harmony="square" onclick="setHarmony('square')" class="harmony-btn text-xs px-3 py-1.5 rounded-full border border-olive-border bg-white text-ink font-medium transition">Cuadrado</button>
+              <button type="button" data-harmony="compound" onclick="setHarmony('compound')" class="harmony-btn text-xs px-3 py-1.5 rounded-full border border-olive-border bg-white text-ink font-medium transition">Compuesto</button>
+              <button type="button" data-harmony="custom" onclick="setHarmony('custom')" class="harmony-btn text-xs px-3 py-1.5 rounded-full border border-olive-border bg-white text-ink font-medium transition">Personalizado</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-olive-soft border border-olive-border rounded-xl p-4">
+              <!-- Canvas rueda cromática -->
+              <div class="lg:col-span-5 flex flex-col items-center gap-3">
+                <div class="relative w-64 h-64 sm:w-72 sm:h-72">
+                  <canvas id="colorWheelCanvas" width="320" height="320" class="w-full h-full rounded-full shadow-inner"></canvas>
+                </div>
+                <div class="w-full max-w-xs space-y-1">
+                  <div class="flex justify-between text-[11px] font-semibold text-olive-dark">
+                    <span>Brillo (Luminosidad)</span>
+                    <span id="brightnessVal">50%</span>
+                  </div>
+                  <input type="range" id="brightnessSlider" min="15" max="85" value="50" oninput="onBrightnessChange(this.value)" class="w-full accent-[#4B5B3B]">
+                </div>
+              </div>
+
+              <!-- 5 Tiras de Color Interactivas (Estilo Adobe Color) -->
+              <div class="lg:col-span-7 space-y-3">
+                <div id="adobeStrips" class="grid grid-cols-5 h-48 sm:h-56 rounded-xl overflow-hidden border border-olive-border shadow-inner"></div>
+                <p class="text-[11px] text-gray-600 text-center">
+                  Puedes editar cualquier código HEX directamente en las tiras o hacer clic en <strong>Copiar</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-200 flex justify-between text-xs text-wine">
+            <span class="font-bold">Ing.Arq. Agustin Patraca Hernández</span>
+            <span>Tel: (56) 3140 7380 &nbsp;|&nbsp; Página 10–14 de 15</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PASO 6: CONFIRMACIÓN (SOLO PARA EL CLIENTE) ==================== -->
+      <section class="step-section" data-step="6">
+        <div class="doc-sheet bg-white rounded-xl border border-olive-border shadow-md p-8 sm:p-14 text-center space-y-6">
+          <div class="w-16 h-16 mx-auto rounded-full bg-olive-dark text-white flex items-center justify-center shadow-md">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div class="space-y-2">
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-olive-dark">¡Gracias por enviar su cuestionario!</h2>
+            <p class="text-sm sm:text-base text-gray-600 max-w-xl mx-auto">
+              Sus respuestas y preferencias de diseño han sido recibidas correctamente por <strong>STUDIO KIREI | STK Studio</strong>.
+              Nuestro equipo revisará la información para preparar una propuesta arquitectónica y de interiorismo a su medida.
+            </p>
+          </div>
+
+          <div class="max-w-md mx-auto bg-olive-soft border border-olive-border rounded-xl p-5 space-y-2 text-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-olive-dark">Folio asignado:</span>
+              <span id="confirmFolio" class="font-mono font-bold text-wine text-base">STK-2026-0001</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 border-t border-olive-border/60 pt-2">
+              <span class="font-semibold text-olive-dark">Fecha y hora de envío:</span>
+              <span id="confirmTimestamp" class="text-gray-700 font-medium">--</span>
+            </div>
+          </div>
+
+          <p class="text-xs text-gray-500 max-w-md mx-auto">
+            Conserve su número de folio para cualquier seguimiento. Por privacidad, el resumen detallado es de acceso exclusivo para el despacho.
+          </p>
+
+          <div class="pt-2 no-print">
+            <button type="button" onclick="startNewQuestionnaire()" class="px-6 py-2.5 rounded-lg bg-olive-dark text-white text-sm font-semibold hover:bg-olive-mid transition">
+              Iniciar nuevo cuestionario
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </form>
+  </main>
+
+  <!-- NAVEGACIÓN INFERIOR FIJA -->
+  <footer class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-olive-border z-40 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button type="button" id="prevBtn" onclick="changeStep(-1)" class="px-5 py-2 rounded-lg border border-olive-border text-sm font-medium text-ink hover:bg-olive-soft disabled:opacity-40">← Anterior</button>
+      <div id="footerInfo" class="text-xs text-gray-500 hidden sm:block">0 tonos seleccionados</div>
+      <button type="button" id="nextBtn" onclick="changeStep(1)" class="px-6 py-2 rounded-lg bg-olive-dark text-white text-sm font-semibold hover:bg-olive-mid transition">Siguiente →</button>
+    </div>
+  </footer>
+
+  <!-- MODAL PANEL INTERNO PRIVADO (ADMIN) -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 no-print">
+    <div class="bg-white rounded-xl border border-olive-border max-w-5xl w-full p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between border-b border-olive-border pb-3">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-olive-dark">Panel Interno Privado — STK Studio</h3>
+          <p class="text-xs text-gray-600">Acceso exclusivo para el propietario para consultar registros y configurar Google Sheets.</p>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="text-2xl text-gray-400 hover:text-black leading-none">&times;</button>
+      </div>
+
+      <!-- Pantalla de Login -->
+      <div id="adminLoginView" class="max-w-sm mx-auto py-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-olive-dark mb-1">Usuario</label>
+          <input type="text" id="adminUser" autocomplete="username" class="doc-input bg-white border border-olive-border rounded">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-olive-dark mb-1">Contraseña</label>
+          <input type="password" id="adminPass" autocomplete="current-password" class="doc-input bg-white border border-olive-border rounded" onkeydown="if(event.key==='Enter') loginAdmin()">
+        </div>
+        <p id="adminError" class="text-xs text-wine font-semibold hidden">Usuario o contraseña incorrectos.</p>
+        <button type="button" onclick="loginAdmin()" class="w-full py-2.5 rounded-lg bg-olive-dark text-white text-sm font-semibold hover:bg-olive-mid transition">Iniciar sesión</button>
+      </div>
+
+      <!-- Panel Autenticado -->
+      <div id="adminDashboardView" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-olive-soft border border-olive-border p-3 rounded-lg">
+          <div class="text-xs font-bold text-olive-dark">
+            Registros guardados localmente: <span id="adminRecordCount" class="text-wine">0</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportAllCSV()" class="px-3 py-1.5 rounded bg-olive-dark text-white text-xs font-semibold hover:bg-olive-mid transition">Exportar Todo CSV</button>
+            <button type="button" onclick="exportAllJSON()" class="px-3 py-1.5 rounded border border-olive-dark text-olive-dark text-xs font-semibold hover:bg-white transition">Exportar Todo JSON</button>
+            <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded border border-wine text-wine text-xs font-semibold hover:bg-wine hover:text-white transition">Cerrar sesión</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-olive-border rounded-lg">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead class="bg-olive-dark text-white">
+              <tr>
+                <th class="p-2.5">Folio</th>
+                <th class="p-2.5">Fecha / Hora</th>
+                <th class="p-2.5">Proyecto</th>
+                <th class="p-2.5">Teléfono / WhatsApp</th>
+                <th class="p-2.5">Presupuesto</th>
+                <th class="p-2.5">Colores</th>
+                <th class="p-2.5 text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="adminRecordsBody" class="divide-y divide-olive-border"></tbody>
+          </table>
+        </div>
+
+        <!-- Configuración Google Sheets -->
+        <div class="p-4 bg-olive-soft border border-olive-border rounded-lg space-y-2">
+          <div class="font-bold text-xs text-olive-dark uppercase">Configuración de Webhook — Google Sheets Privado</div>
+          <p class="text-[11px] text-gray-600">Opcional: pega tu URL de Apps Script (Aplicación web) para recibir también cada registro en tu hoja de cálculo privada.</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="url" id="sheetsUrlInput" placeholder="https://script.google.com/macros/s/..." class="doc-input bg-white border border-olive-border rounded flex-1">
+            <button type="button" onclick="saveSheetsEndpoint()" class="px-4 py-1.5 rounded-lg bg-olive-dark text-white text-xs font-semibold hover:bg-olive-mid transition whitespace-nowrap">Guardar URL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETALLE DE REGISTRO (SOLO ADMIN) -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 no-print">
+    <div class="bg-white rounded-xl border border-olive-border max-w-3xl w-full p-6 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between border-b border-olive-border pb-3 gap-3">
+        <div>
+          <h3 id="detailModalTitle" class="font-serif text-2xl font-bold text-olive-dark">Detalle del Registro</h3>
+          <p class="text-[11px] text-gray-500">Resumen completo y exportaciones exclusivas del administrador.</p>
+        </div>
+        <button type="button" onclick="closeDetailModal()" class="text-2xl text-gray-400 hover:text-black leading-none">&times;</button>
+      </div>
+      <div class="flex flex-wrap gap-2 no-print pb-2 border-b border-olive-border/60">
+        <button type="button" onclick="copyCurrentAdminSummary()" class="px-3 py-1.5 rounded-lg bg-wine text-white text-xs font-semibold hover:opacity-90 transition">Copiar Resumen (WhatsApp/Correo)</button>
+        <button type="button" onclick="downloadCurrentAdminTXT()" class="px-3 py-1.5 rounded-lg border border-olive-dark text-olive-dark text-xs font-semibold hover:bg-olive-soft transition">Descargar TXT</button>
+        <button type="button" onclick="downloadCurrentAdminJSON()" class="px-3 py-1.5 rounded-lg border border-gray-300 text-ink text-xs font-semibold hover:bg-gray-100 transition">Descargar JSON</button>
+        <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg border border-gray-300 text-ink text-xs font-semibold hover:bg-gray-100 transition">Imprimir / PDF</button>
+      </div>
+      <div id="detailModalContent" class="text-xs space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-20 right-4 z-50 bg-olive-dark text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-all"></div>
+
+  <script>
+    // ==================== ESTADO GLOBAL ====================
+    let currentStep = 0;
+    const totalSteps = 6;
+    const selectedColors = new Map();
+    let sheetsEndpoint = localStorage.getItem('stkSheetsUrl') || '';
+    let allPalettesCache = [];
+    let currentAdminRecord = null;
+    const RECORDS_KEY = 'stkStudioRecords_v1';
+    const FOLIO_SEQ_KEY = 'stkStudioFolioSeq_v1';
+    const ADMIN_USER = 'arq.stk';
+    const ADMIN_PASS = 'STK2026';
+
+    // ==================== FECHA Y FOLIO AUTOMÁTICOS ====================
+    function getNowISO() {
+      const d = new Date();
+      return d.toISOString().split('T')[0];
+    }
+    function getNowReadable() {
+      const d = new Date();
+      return d.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    function getNextFolio() {
+      const year = new Date().getFullYear();
+      const seq = Number(localStorage.getItem(FOLIO_SEQ_KEY) || '0') + 1;
+      return `STK-${year}-${String(seq).padStart(4, '0')}`;
+    }
+    function incrementFolioSeq() {
+      const seq = Number(localStorage.getItem(FOLIO_SEQ_KEY) || '0') + 1;
+      localStorage.setItem(FOLIO_SEQ_KEY, String(seq));
+      refreshAutoMeta();
+    }
+    function refreshAutoMeta() {
+      const folio = getNextFolio();
+      const iso = getNowISO();
+      const readable = getNowReadable();
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setTxt('headerFolioBadge', `Folio: ${folio}`);
+      setTxt('coverFolio', folio);
+      setTxt('coverDate', readable);
+      setVal('folioInput', folio);
+      setVal('fechaRegistro', iso);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 2800);
+    }
+
+    function toggleEl(id, active) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('opacity-40', !active);
+      el.classList.toggle('pointer-events-none', !active);
+    }
+
+    // ==================== HELPERS DE COLOR ====================
+    function hslToHex(h, s, l) {
+      h = ((h % 360) + 360) % 360;
+      l /= 100;
+      const a = s * Math.min(l, 1 - l) / 100;
+      const f = n => {
+        const k = (n + h / 30) % 12;
+        const c = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        return Math.round(255 * c).toString(16).padStart(2, '0');
+      };
+      return `#${f(0)}${f(8)}${f(4)}`.toUpperCase();
+    }
+    function hexToHsl(hex) {
+      const clean = hex.replace('#', '');
+      if (clean.length !== 6) return null;
+      const r = parseInt(clean.substr(0,2),16) / 255;
+      const g = parseInt(clean.substr(2,2),16) / 255;
+      const b = parseInt(clean.substr(4,2),16) / 255;
+      const max = Math.max(r,g,b), min = Math.min(r,g,b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h *= 60;
+      }
+      return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+    function isLight(hex) {
+      const c = hex.replace('#', '');
+      const r = parseInt(c.substr(0,2),16), g = parseInt(c.substr(2,2),16), b = parseInt(c.substr(4,2),16);
+      return (r*299 + g*587 + b*114)/1000 > 175;
+    }
+
+    // ==================== TABLAS DINÁMICAS (SECCIONES 3 Y 4) ====================
+    function tableOfChecks(name, items, cols = 3, otherInputName = '') {
+      let otherIdx = 0;
+      let html = `<table class="w-full border-collapse doc-table text-xs sm:text-sm">`;
+      for (let i = 0; i < items.length; i += cols) {
+        const bg = Math.floor(i / cols) % 2 === 0 ? 'bg-olive-soft' : 'bg-white';
+        html += `<tr class="${bg}">`;
+        for (let j = 0; j < cols; j++) {
+          const item = items[i + j];
+          if (!item) { html += `<td class="w-1/${cols}"></td>`; continue; }
+          const isOther = item.startsWith('Otro');
+          if (isOther && otherInputName) {
+            otherIdx += 1;
+            const fieldName = otherIdx === 1 ? otherInputName : `${otherInputName}_${otherIdx}`;
+            html += `<td><div class="flex items-center gap-1.5"><input type="checkbox" name="${name}" value="${item}" class="stk-check"><span>${item}</span><input type="text" name="${fieldName}" class="doc-input flex-1"></div></td>`;
+          } else {
+            html += `<td><label class="inline-flex items-start gap-2 cursor-pointer"><input type="checkbox" name="${name}" value="${item}" class="stk-check mt-0.5"><span>${item}</span></label></td>`;
+          }
+        }
+        html += `</tr>`;
+      }
+      html += `</table>`;
+      return html;
+    }
+
+    function initTables() {
+      const habPairs = [
+        ['Entrada', 'Salón'],
+        ['Comedor', 'TV niños'],
+        ['Cocina', 'Oficina'],
+        ['Lavandería', 'Baños invitados'],
+        ['Dormitorio ppal.', 'Baño ppal.'],
+        ['Cine / sala de prensa / juegos', 'Dormitorio #2 - usado por:'],
+        ['Baño #2', 'Dormitorio #3 - usado por:'],
+        ['Baño #3', 'Dormitorio #4 - usado por:'],
+        ['Baño #4', 'Exterior'],
+        ['Cocina exterior', 'Otros:']
+      ];
+      document.getElementById('habitacionesTable').innerHTML = habPairs.map(([l, r], idx) => {
+        const bg = idx % 2 === 0 ? 'bg-olive-soft' : 'bg-white';
+        const renderCell = txt => {
+          const hasInput = txt.includes('usado por:') || txt === 'Otros:';
+          const key = txt.replace(/[^a-zA-Z0-9]/g,'');
+          return `<td class="w-1/2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-1">
+                <input type="checkbox" name="habitacionesIncluidas" value="${txt}" class="stk-check">
+                <span>${txt}</span>
+                ${hasInput ? `<input type="text" name="detHab_${key}" class="doc-input flex-1">` : ''}
+              </div>
+              <input type="text" name="ordHab_${key}" placeholder="#" title="Orden numérico (opcional)" class="doc-input w-10 text-center">
+            </div>
+          </td>`;
+        };
+        return `<tr class="${bg}">${renderCell(l)}${renderCell(r)}</tr>`;
+      }).join('');
+
+      document.getElementById('mejorasTable').innerHTML = tableOfChecks('mejoras', [
+        'Detalles','Pintura interior','Dormitorio adicional',
+        'Electrodomésticos','Obras de arte, espejos, etc.','Color pintura',
+        'Iluminación','Planificación del espacio','Murales',
+        'Paredes','Accesorios de fontanería','Pintura exterior',
+        'Retapizado','Papel pared','Tratamientos de ventanas',
+        'Suelos','Mobiliario','Remodelar baños',
+        'Cambiar ventanas','Remodelar cocina','Otros:'
+      ], 3, 'mejorasOtros');
+
+      document.getElementById('sec4TablesContainer').innerHTML = `
+        <div><div class="font-bold text-xs sm:text-sm text-ink mb-1">4.1 ¿Qué "sentimiento" está buscando lograr?</div>${tableOfChecks('sentimiento', ['Ligero, amplio, Ibiza Style','Cálido & acogedor','Espacioso, contemporáneo, elegante','Neutro & Orgánico','Romántico','Moderno, genial, diseño','Étnico, Rústico, Shabby Chic','Escandinavo, limpio, espacioso','Tradicional, Clásico, lujoso'], 3)}</div>
+        <div>
+          <div class="font-bold text-xs sm:text-sm text-ink mb-1">4.2 ¿Qué estilo está buscando?</div>
+          ${tableOfChecks('estilo', ['Moderno','Clásico','Francés / Country','Playa','Retro','Funky','Contemporáneo','Étnico','Mediterráneo','Art Déco','Industrial','Minimalista'], 4)}
+          <div class="mt-2 text-xs sm:text-sm flex flex-wrap items-center gap-3 pl-1">
+            <span class="font-bold text-ink">¿Está de acuerdo con las preferencias de estilo de su pareja?</span>
+            <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="acuerdoPareja" value="SI" class="stk-radio"><span>SI</span></label>
+            <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="acuerdoPareja" value="NO" class="stk-radio"><span>NO</span></label>
+          </div>
+        </div>
+        <div><div class="font-bold text-xs sm:text-sm text-ink mb-1">4.3 Preferencia en cuanto a telas:</div>${tableOfChecks('telas', ['Cachemir','Rayas','Tartán','Ante','Seda','Lino','Cuero','Algodón','Terciopelo','Satén','Transparente','Otro:','Patrón negrita','Patrón suave','Inodoro','Otro:'], 4, 'telasOtro')}</div>
+        <div><div class="font-bold text-xs sm:text-sm text-ink mb-1">4.4 Preferencia de color (o seleccione tonos específicos en el Catálogo de Paletas Interactivas):</div>${tableOfChecks('prefColorGeneral', ['Blancos','Naranjas','Neutral','Bronceado/bronce','Negros','Rojos','Colores tierra','Berenjena','Burdeos','Azules','Amarillo pálido','Lavanda','Rosas','Azul marino','Amarillos','Lilas','Aguas','Azul pálido','Melocotón','Verdes','Verde Menta','Colores cálidos','Pasteles','Plata','Verde Oliva','Colores fríos','Grises','Otro:','Azul Cerceta','Oro','Beiges','Otro:'], 4, 'prefColorOtro')}</div>
+      `;
+
+      document.getElementById('sec4MaterialsContainer').innerHTML = `
+        <div><div class="font-bold text-xs sm:text-sm text-ink mb-1">4.7 Tipo de suelo preferido:</div>${tableOfChecks('suelo', ['Madera noble','Alfombra','Laminado','Bambú','Cemento','Baldosa','Combinado','Corcho','Terracota','Piedra natural','Otro:','Otro:'], 4, 'sueloOtro')}</div>
+        <div><div class="font-bold text-xs sm:text-sm text-ink mb-1">4.8 Acabados de madera preferidos:</div>${tableOfChecks('madera', ['Natural','Marrón','Wenge','Gris','Nuez','Roble','Negro','Blanco','Acabado brillante','Laca de alto brillo','Lacado mate','Barniz','Madera en bruto','Madera pulida','Madera tallada','Madera moderna','Artesanal','Teca','Mimbre','Otro:'], 4, 'maderaOtro')}</div>
+        <div><div class="font-bold text-xs sm:text-sm text-ink mb-1">4.9 Otros acabados para muebles y paredes:</div>${tableOfChecks('otrosAcabados', ['Latón','Acero','Oro','Plástico','Mezcla','Mármol','Cobre','Panelado','Cristal','Metal','Madera moderna','Otro:'], 4, 'otrosAcabadosOtro')}</div>
+        <div><div class="font-bold text-xs sm:text-sm text-ink mb-1">4.10 Tratamiento de ventanas preferido:</div>${tableOfChecks('ventanas', ['Cortinas personalizadas','Persianas','Visillos','Persianas eléctricas','Cortina opaca','Cortinas','Metal','Sombras','Telas','Material natural','Combinación','Otro:'], 4, 'ventanasOtro')}</div>
+      `;
+    }
+
+    // ==================== CATÁLOGO COMPLETO DE PALETAS ====================
+    function buildPalettesData() {
+      const matriz144 = [];
+      const familias16 = [
+        ['Rojo',0,72],['Rojo-Nar.',15,72],['Naranja',30,75],['Ámbar',42,78],
+        ['Amarillo',52,78],['Lima',78,65],['Verde',120,60],['Esmer.',150,60],
+        ['Aqua',172,62],['Cian',192,68],['Azul',215,70],['Índigo',240,60],
+        ['Violeta',275,62],['Magenta',310,65],['Tierra',25,32],['Neutro',215,12]
+      ];
+      [94,86,77,67,56,44,34,24,15].forEach((l, li) => {
+        familias16.forEach(([fn, h, s]) => matriz144.push({ name: `${fn} N${li+1}`, hex: hslToHex(h, s, l) }));
+      });
+      return [
+        { id:'A', title:'A. Línea Recta / Cinta Cromática (12 Colores + Blanco y Negro)', colors:[
+          {name:'Amarillo',hex:'#FFF200'},{name:'Amarillo-Nar.',hex:'#FFCC00'},{name:'Naranja',hex:'#FF7F00'},{name:'Rojo-Nar.',hex:'#FF4500'},
+          {name:'Rojo',hex:'#E03838'},{name:'Rojo-Violeta',hex:'#C71585'},{name:'Violeta',hex:'#8C38E0'},{name:'Azul-Violeta',hex:'#4B0082'},
+          {name:'Azul',hex:'#145DCC'},{name:'Azul-Verde',hex:'#008080'},{name:'Verde',hex:'#18CC14'},{name:'Amarillo-Ver.',hex:'#B4E038'},
+          {name:'Blanco Puro',hex:'#FFFFFF'},{name:'Negro Mate',hex:'#1E2022'}
+        ]},
+        { id:'B', title:'B. Tonos Neutros y Bases (Muros principales, techos, pisos y fachadas)', colors:[
+          {name:'Blanco Cálido',hex:'#F5F0E6'},{name:'Marfil',hex:'#FFFFF0'},{name:'Crema',hex:'#FFF8DC'},{name:'Arena/Beige',hex:'#E2D2BA'},
+          {name:'Greige',hex:'#C8BFA8'},{name:'Gris Topo',hex:'#A89F91'},{name:'Gris Perla',hex:'#C0C4C8'},{name:'Gris Claro',hex:'#D1D5DB'},
+          {name:'Gris Medio',hex:'#9CA3AF'},{name:'Gris Acero',hex:'#647488'},{name:'Gris Grafito',hex:'#3F444A'},{name:'Gris Carbón',hex:'#334155'},
+          {name:'Plata',hex:'#CBD5E1'},{name:'Champagne',hex:'#F7E7CE'}
+        ]},
+        { id:'C', title:'C. Tonos Cálidos, Tierra y Maderas (Acentos, muros de remate y carpintería)', colors:[
+          {name:'Terracota',hex:'#C26D4E'},{name:'Ladrillo',hex:'#B22222'},{name:'Ocre',hex:'#C9973E'},{name:'Mostaza',hex:'#E1AD01'},
+          {name:'Ámbar',hex:'#FFBF00'},{name:'Durazno',hex:'#FFDAB9'},{name:'Coral',hex:'#FF7F50'},{name:'Vino/Burdeos',hex:'#6D1A2B'},
+          {name:'Arena Oscura',hex:'#B8A487'},{name:'Canela',hex:'#D2691E'},{name:'Roble Miel',hex:'#B8860B'},{name:'Café Nogal',hex:'#6F4E37'},
+          {name:'Chocolate',hex:'#4A2C2A'},{name:'Espresso',hex:'#3E2723'}
+        ]},
+        { id:'D', title:'D. Tonos Fríos, Pasteles y de Acento (Cocinas, tapicería, detalles y habitaciones)', colors:[
+          {name:'Verde Menta',hex:'#98FF98'},{name:'Verde Salvia',hex:'#8FA38B'},{name:'Verde Oliva',hex:'#556B2F'},{name:'Esmeralda',hex:'#50C878'},
+          {name:'Verde Bosque',hex:'#2F4F3E'},{name:'Turquesa',hex:'#40E0D0'},{name:'Azul Cielo',hex:'#87CEEB'},{name:'Azul Cerceta',hex:'#008080'},
+          {name:'Azul Petróleo',hex:'#2C5E75'},{name:'Azul Rey',hex:'#4169E1'},{name:'Azul Marino',hex:'#1B2A4A'},{name:'Lavanda',hex:'#E6E6FA'},
+          {name:'Lila',hex:'#C8A2C8'},{name:'Berenjena',hex:'#4B0082'}
+        ]},
+        { id:'E', title:'E. Línea Degradada 1 — Amarillos, Mostazas y Verdes Oliva (Del blanco al negro)', colors:[
+          {name:'Blanco',hex:'#FFFFFF'},{name:'Amarillo 1',hex:'#FFFDE0'},{name:'Amarillo 2',hex:'#FFF9C4'},{name:'Amarillo 3',hex:'#FFF176'},
+          {name:'Amarillo 4',hex:'#FFEE58'},{name:'Amarillo 5',hex:'#FFEB3B'},{name:'Amarillo 6',hex:'#FDD835'},{name:'Amarillo 7',hex:'#FBC02D'},
+          {name:'Mostaza Cl.',hex:'#C0CA33'},{name:'Oliva Cl.',hex:'#9E9D24'},{name:'Oliva',hex:'#827717'},{name:'Oliva Osc.',hex:'#4A4E29'},
+          {name:'Carbón Ol.',hex:'#2E2F1E'},{name:'Negro',hex:'#111111'}
+        ]},
+        { id:'F', title:'F. Línea Degradada 2 — Rojos, Terracotas y Tierras Oscuras (Del blanco al negro)', colors:[
+          {name:'Blanco',hex:'#FFFFFF'},{name:'Rosa Pál.',hex:'#FDE8E8'},{name:'Salmón Cl.',hex:'#F8BABA'},{name:'Coral Cl.',hex:'#F08F88'},
+          {name:'Coral',hex:'#E57368'},{name:'Rojo Cl.',hex:'#DC4C3E'},{name:'Rojo Puro',hex:'#C62828'},{name:'Rojo Int.',hex:'#A61C1C'},
+          {name:'Terracota',hex:'#8E351E'},{name:'Arcilla',hex:'#7A2E1E'},{name:'Caoba',hex:'#5D231B'},{name:'Café Osc.',hex:'#421E18'},
+          {name:'Berenjena',hex:'#2E1315'},{name:'Negro',hex:'#111111'}
+        ]},
+        { id:'G', title:'G. Línea Degradada 3 — Azules, Pizarras y Grises (Del blanco al negro)', colors:[
+          {name:'Blanco',hex:'#FFFFFF'},{name:'Hielo',hex:'#EBF2F7'},{name:'Azul Pál.',hex:'#C6DBEF'},{name:'Azul Cl.',hex:'#8FB8E0'},
+          {name:'Azul Med.',hex:'#5A8AC6'},{name:'Azul Brill.',hex:'#2E6DB4'},{name:'Azul Rey',hex:'#1B4FD8'},{name:'Azul Prof.',hex:'#1A3685'},
+          {name:'Pizarra Cl.',hex:'#4A5568'},{name:'Pizarra',hex:'#3B4252'},{name:'Pizarra Osc.',hex:'#2E3440'},{name:'Grafito',hex:'#232830'},
+          {name:'Antracita',hex:'#181C22'},{name:'Negro',hex:'#111111'}
+        ]},
+        { id:'BASE72', title:'Catálogo Base de 72 Colores con Nombre y Código HEX', colors:[
+          {name:'Azul Paz',hex:'#B9DDF7'},{name:'Azul Ángel',hex:'#A18FE3'},{name:'Azul Brill.',hex:'#66CCFA'},{name:'Turquesa',hex:'#2281C3'},{name:'Azul Feliz',hex:'#3391BF'},{name:'Azul Rey',hex:'#0056AB'},{name:'Arándano',hex:'#322878'},{name:'Azul Marino',hex:'#1B0E55'},{name:'Azul Hielo',hex:'#BCE3F0'},{name:'Azul Robin',hex:'#82D6D1'},{name:'Cielo Feliz',hex:'#7ACDD9'},{name:'Agua Azul',hex:'#4BC1C4'},
+          {name:'Menta Agua',hex:'#4FBBAD'},{name:'Cerceta',hex:'#19A290'},{name:'Cerceta Med.',hex:'#238685'},{name:'Cerceta Osc.',hex:'#177373'},{name:'Verde Pastel',hex:'#C2E289'},{name:'Verde Apio',hex:'#B0DB9A'},{name:'Pistache',hex:'#9DD190'},{name:'Espuma Mar',hex:'#A4BEB6'},{name:'Verde Fresco',hex:'#AFC138'},{name:'Verde Pasto',hex:'#8CC63F'},{name:'Esmeralda',hex:'#5A9E58'},{name:'Verde Bosque',hex:'#3E7A40'},
+          {name:'Lila Pastel',hex:'#C4B8DF'},{name:'Lila',hex:'#C3A3CE'},{name:'Lavanda',hex:'#7A6BA3'},{name:'Ciruela',hex:'#602E78'},{name:'Violeta',hex:'#94287B'},{name:'Orquídea',hex:'#442C75'},{name:'Azul Violeta',hex:'#5D2E59'},{name:'Berenjena',hex:'#4A1C2A'},{name:'Rosa Pastel',hex:'#FBDCE7'},{name:'Algodón',hex:'#FBC5DA'},{name:'Rosa Viejo',hex:'#E05EAE'},{name:'Rosa Dulce',hex:'#F49EB5'},
+          {name:'Rosa',hex:'#F17A9E'},{name:'Rosa Intenso',hex:'#EE4799'},{name:'Rosa Mamey',hex:'#F05E7E'},{name:'Fucsia',hex:'#DE166B'},{name:'Durazno Cl.',hex:'#F8D2D0'},{name:'Durazno',hex:'#FBBA9A'},{name:'Coral Claro',hex:'#F4847A'},{name:'Coral',hex:'#F1725A'},{name:'Rojo Vivo',hex:'#D93127'},{name:'Rojo Vino',hex:'#982226'},{name:'Burdeos',hex:'#8A1B27'},{name:'Cereza',hex:'#681220'},
+          {name:'Naranja Vivo',hex:'#F7941D'},{name:'Mandarina',hex:'#F17C28'},{name:'Tango',hex:'#F15A24'},{name:'Naranja Quem.',hex:'#DC8728'},{name:'Calabaza',hex:'#D85C28'},{name:'Óxido',hex:'#BF4A27'},{name:'Cuero',hex:'#995F58'},{name:'Chocolate',hex:'#6E4E4B'},{name:'Mantequilla',hex:'#FFF4A3'},{name:'Vainilla',hex:'#FFF8BC'},{name:'Miel',hex:'#FFE476'},{name:'Amarillo Vivo',hex:'#FFF200'},
+          {name:'Amarillo Sol',hex:'#FFE038'},{name:'Mostaza',hex:'#E3C336'},{name:'Camello',hex:'#D7BF5C'},{name:'Arena',hex:'#D1C78C'},{name:'Tostado',hex:'#D8CDB5'},{name:'Topo Suave',hex:'#B6A99E'},{name:'Topo',hex:'#7E6D6A'},{name:'Café Oscuro',hex:'#473230'},{name:'Gris Suave',hex:'#D1D3D4'},{name:'Gris Pizarra',hex:'#BABCB8'},{name:'Carbón',hex:'#585958'},{name:'Negro',hex:'#231F20'}
+        ]},
+        { id:'MATRIZ144', title:'Matriz Cromática en Línea Recta (144 Tonos: 16 Familias × 9 Niveles)', isDense:true, colors:matriz144 },
+        { id:'ARQ_C', title:'C. Blancos, Cremas, Greiges, Arenas y Grises Arquitectónicos (36 Tonos)', colors:[
+          {name:'Blanco Puro',hex:'#FFFFFF'},{name:'Blanco Nieve',hex:'#FAFAFA'},{name:'Blanco Leche',hex:'#FEFCFA'},{name:'Blanco Hielo',hex:'#F5F9FC'},{name:'Blanco Cál.',hex:'#F5F0E6'},{name:'Alabastro',hex:'#F2EFE9'},{name:'Marfil',hex:'#FFFFF0'},{name:'Crema',hex:'#FFF8DC'},{name:'Hueso',hex:'#E3DAC9'},{name:'Lino',hex:'#E9E0D2'},{name:'Avena',hex:'#DDD5C7'},{name:'Perla',hex:'#EAEAEB'},
+          {name:'Greige Cl.',hex:'#D6CFC2'},{name:'Greige',hex:'#C8BFA8'},{name:'Greige Osc.',hex:'#AEA490'},{name:'Arena',hex:'#E2D2BA'},{name:'Champagne',hex:'#F7E7CE'},{name:'Piedra Cl.',hex:'#D9D2C5'},{name:'Piedra',hex:'#BEB5A5'},{name:'Taupe Cl.',hex:'#C2BBAD'},{name:'Gris Topo',hex:'#A89F91'},{name:'Topo Osc.',hex:'#8B8175'},{name:'Gris Niebla',hex:'#E5E7EB'},{name:'Gris Plata',hex:'#CBD5E1'},
+          {name:'Gris Perla',hex:'#C0C4C8'},{name:'Gris Claro',hex:'#D1D5DB'},{name:'Gris Medio',hex:'#9CA3AF'},{name:'Gris Cemento',hex:'#8D9297'},{name:'Gris Acero',hex:'#647488'},{name:'Gris Plomo',hex:'#5A6066'},{name:'Gris Pizarra',hex:'#475569'},{name:'Gris Grafito',hex:'#3F444A'},{name:'Gris Carbón',hex:'#334155'},{name:'Antracita',hex:'#272830'},{name:'Negro Mate',hex:'#1E2022'},{name:'Negro Puro',hex:'#0F1112'}
+        ]},
+        { id:'ARQ_D', title:'D. Terracotas, Maderas Naturales y Acabados Metálicos (36 Tonos)', colors:[
+          {name:'Terracota Cl.',hex:'#D89A84'},{name:'Terracota',hex:'#C26D4E'},{name:'Terracota Osc.',hex:'#9B4D33'},{name:'Barro',hex:'#A0522D'},{name:'Ladrillo',hex:'#B22222'},{name:'Teja',hex:'#883A2B'},{name:'Arcilla',hex:'#B56B4E'},{name:'Cobre Viejo',hex:'#8E4B32'},{name:'Ocre Claro',hex:'#DFBC71'},{name:'Ocre',hex:'#C9973E'},{name:'Mostaza',hex:'#E1AD01'},{name:'Ámbar',hex:'#FFBF00'},
+          {name:'Pino Claro',hex:'#E3C699'},{name:'Fresno',hex:'#D4B996'},{name:'Abedul',hex:'#CBB087'},{name:'Encino Cl.',hex:'#C6A170'},{name:'Encino',hex:'#B08956'},{name:'Roble Miel',hex:'#B8860B'},{name:'Teak/Teca',hex:'#9C6B3B'},{name:'Parota',hex:'#8C5E3C'},{name:'Tzalam',hex:'#75492B'},{name:'Castaño',hex:'#7B4B2A'},{name:'Canela',hex:'#D2691E'},{name:'Caramelo',hex:'#C68B59'},
+          {name:'Café Nogal',hex:'#6F4E37'},{name:'Nogal Osc.',hex:'#5C3D2E'},{name:'Cacao',hex:'#4E342E'},{name:'Chocolate',hex:'#4A2C2A'},{name:'Espresso',hex:'#3E2723'},{name:'Wengué',hex:'#2F2018'},{name:'Oro Satin.',hex:'#D4AF37'},{name:'Latón',hex:'#B5A642'},{name:'Bronce',hex:'#8C7853'},{name:'Cobre',hex:'#B87333'},{name:'Acero Inox.',hex:'#A9B0B5'},{name:'Hierro Negro',hex:'#2B2D2F'}
+        ]},
+        { id:'ARQ_E', title:'E. Verdes Orgánicos, Olivos, Salvias y Azules (36 Tonos)', colors:[
+          {name:'Menta Pál.',hex:'#D1FAE5'},{name:'Menta',hex:'#98FF98'},{name:'Eucalipto',hex:'#A3B8A2'},{name:'Salvia Cl.',hex:'#B4C2B0'},{name:'Salvia',hex:'#8FA38B'},{name:'Salvia Osc.',hex:'#6F826C'},{name:'Olivo Cl.',hex:'#8C9A7E'},{name:'Olivo',hex:'#556B2F'},{name:'Olivo Osc.',hex:'#4A5D3F'},{name:'Verde Musgo',hex:'#4F5D3A'},{name:'Esmeralda',hex:'#50C878'},{name:'Jade',hex:'#00A86B'},
+          {name:'Pino',hex:'#2E5A44'},{name:'Bosque',hex:'#2F4F3E'},{name:'Botella',hex:'#1C382B'},{name:'Ciprés',hex:'#183329'},{name:'Hielo Azul',hex:'#E0F2FE'},{name:'Cielo Pál.',hex:'#BAE6FD'},{name:'Cielo',hex:'#87CEEB'},{name:'Sereno',hex:'#7DA2C2'},{name:'Azul Gris',hex:'#6B88A4'},{name:'Acero Azul',hex:'#4F7598'},{name:'Denim',hex:'#4E6E8E'},{name:'Mezclilla',hex:'#3B5978'},
+          {name:'Turquesa',hex:'#40E0D0'},{name:'Aqua',hex:'#00CED1'},{name:'Cerceta',hex:'#008080'},{name:'Petróleo',hex:'#2C5E75'},{name:'Pavo Real',hex:'#1B6B7D'},{name:'Azul Rey',hex:'#4169E1'},{name:'Cobalto',hex:'#0047AB'},{name:'Zafiro',hex:'#0F52BA'},{name:'Azul Marino',hex:'#1B2A4A'},{name:'Noche',hex:'#131E3A'},{name:'Índigo',hex:'#1F2A56'},{name:'Prusia',hex:'#003153'}
+        ]},
+        { id:'ARQ_F', title:'F. Rosas, Vinos, Morados, Amarillos y Naranjas (36 Tonos)', colors:[
+          {name:'Rosa Pál.',hex:'#FCE7F3'},{name:'Rubor',hex:'#FBCFE8'},{name:'Palo Rosa',hex:'#E6B8BE'},{name:'Rosa Viejo',hex:'#D4A0A7'},{name:'Mauve',hex:'#C08C9D'},{name:'Malva',hex:'#B0899D'},{name:'Durazno',hex:'#FFDAB9'},{name:'Salmón',hex:'#FA8072'},{name:'Coral Cl.',hex:'#F4847A'},{name:'Coral',hex:'#FF7F50'},{name:'Terracota Ros.',hex:'#C87970'},{name:'Framboise',hex:'#853471'},
+          {name:'Vino Cl.',hex:'#9B3A4C'},{name:'Vino',hex:'#800020'},{name:'Burdeos',hex:'#6D1A2B'},{name:'Ciruela Osc.',hex:'#4A1C2A'},{name:'Lavanda Cl.',hex:'#EDE9FE'},{name:'Lavanda',hex:'#E6E6FA'},{name:'Lila Cl.',hex:'#DDD6FE'},{name:'Lila',hex:'#C8A2C8'},{name:'Glicinia',hex:'#B8A1D9'},{name:'Orquídea',hex:'#9D4EDD'},{name:'Amatista',hex:'#885CF6'},{name:'Violeta',hex:'#6D28D9'},
+          {name:'Uva',hex:'#5B21B6'},{name:'Morado Osc.',hex:'#4C1D95'},{name:'Berenjena',hex:'#4B0082'},{name:'Higo',hex:'#3D1A3D'},{name:'Pastel Sol',hex:'#FEF9C3'},{name:'Limón',hex:'#FEF0BA'},{name:'Canario',hex:'#FDE047'},{name:'Oro Vivo',hex:'#FACC15'},{name:'Caléndula',hex:'#F59E0B'},{name:'Naranja Cl.',hex:'#FDBA74'},{name:'Naranja',hex:'#F97316'},{name:'Naranja Osc.',hex:'#C2410C'}
+        ]}
+      ];
+    }
+
+    function renderAllPalettes(filter = '') {
+      const q = filter.trim().toLowerCase();
+      document.getElementById('allPalettesContainer').innerHTML = allPalettesCache.map(g => {
+        const list = q ? g.colors.filter(c => c.name.toLowerCase().includes(q) || c.hex.toLowerCase().includes(q)) : g.colors;
+        if (!list.length) return '';
+        const grid = g.isDense
+          ? 'grid grid-cols-16 gap-1'
+          : 'grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9 gap-2';
+        return `<div class="space-y-2">
+          <div class="sub-heading text-xs">${g.title}</div>
+          <div class="${grid}">
+            ${list.map(c => {
+              const key = `${g.id}:${c.hex}:${c.name}`;
+              const sel = selectedColors.has(key);
+              return `<button type="button" onclick="toggleSwatch('${key}','${c.name}','${c.hex}',this)" class="swatch-btn text-left rounded overflow-hidden border border-olive-border bg-white transition hover:shadow ${sel?'selected':''}">
+                <div class="${g.isDense?'h-7':'h-9'} w-full flex items-center justify-center" style="background:${c.hex}">
+                  <span class="swatch-circle-indicator">✓</span>
+                </div>
+                <div class="px-1 py-0.5"><div class="text-[9px] font-semibold truncate text-ink">${c.name}</div><div class="text-[8px] font-mono text-gray-500">${c.hex}</div></div>
+              </button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function toggleSwatch(key, name, hex, btn) {
+      if (selectedColors.has(key)) selectedColors.delete(key);
+      else selectedColors.set(key, { name, hex });
+      if (btn) btn.classList.toggle('selected', selectedColors.has(key));
+      updateTray();
+    }
+    function clearAllColors() {
+      selectedColors.clear();
+      document.querySelectorAll('.swatch-btn.selected').forEach(b => b.classList.remove('selected'));
+      updateTray();
+    }
+    function updateTray() {
+      const n = selectedColors.size;
+      document.getElementById('colorBadgeTop').textContent = `${n} tonos seleccionados`;
+      document.getElementById('footerInfo').textContent = `${n} ${n===1?'tono seleccionado':'tonos seleccionados'}`;
+      const tray = document.getElementById('selectedTray');
+      if (!n) { tray.innerHTML = 'Aún no ha seleccionado colores del catálogo.'; return; }
+      tray.innerHTML = Array.from(selectedColors.entries()).map(([k,c]) =>
+        `<span class="inline-flex items-center gap-1 pl-1 pr-2 py-0.5 rounded-full bg-olive-soft border border-olive-border text-[11px]">
+          <span class="w-3 h-3 rounded-full border border-black/15" style="background:${c.hex}"></span>${c.name} <span class="font-mono text-[10px] text-gray-500">${c.hex}</span>
+          <button type="button" onclick="removeSwatch('${k}')" class="ml-0.5 text-gray-500 hover:text-wine">&times;</button>
+        </span>`
+      ).join('');
+    }
+    function removeSwatch(k) {
+      selectedColors.delete(k);
+      renderAllPalettes(document.getElementById('colorSearch').value);
+      updateTray();
+    }
+
+    // ==================== CÍRCULO CROMÁTICO ESTILO ADOBE COLOR ====================
+    let wheelHarmony = 'analogous';
+    let wheelBrightness = 50;
+    let wheelNodes = [
+      { h: 85, s: 55 },
+      { h: 65, s: 55 },
+      { h: 105, s: 55 },
+      { h: 45, s: 55 },
+      { h: 125, s: 55 }
+    ];
+    let draggingNodeIdx = -1;
+
+    function applyHarmonyFromBase() {
+      const b = wheelNodes[0];
+      const clampS = s => Math.max(10, Math.min(100, Math.round(s)));
+      if (wheelHarmony === 'analogous') {
+        wheelNodes[1] = { h: (b.h - 22 + 360) % 360, s: b.s };
+        wheelNodes[2] = { h: (b.h + 22) % 360, s: b.s };
+        wheelNodes[3] = { h: (b.h - 44 + 360) % 360, s: clampS(b.s - 10) };
+        wheelNodes[4] = { h: (b.h + 44) % 360, s: clampS(b.s - 10) };
+      } else if (wheelHarmony === 'monochromatic') {
+        wheelNodes[1] = { h: b.h, s: clampS(b.s - 25) };
+        wheelNodes[2] = { h: b.h, s: clampS(b.s - 45) };
+        wheelNodes[3] = { h: b.h, s: clampS(b.s + 15) };
+        wheelNodes[4] = { h: b.h, s: clampS(b.s - 10) };
+      } else if (wheelHarmony === 'triad') {
+        wheelNodes[1] = { h: (b.h + 120) % 360, s: b.s };
+        wheelNodes[2] = { h: (b.h + 240) % 360, s: b.s };
+        wheelNodes[3] = { h: (b.h + 120) % 360, s: clampS(b.s - 25) };
+        wheelNodes[4] = { h: b.h, s: clampS(b.s - 25) };
+      } else if (wheelHarmony === 'complementary') {
+        wheelNodes[1] = { h: (b.h + 180) % 360, s: b.s };
+        wheelNodes[2] = { h: b.h, s: clampS(b.s - 25) };
+        wheelNodes[3] = { h: (b.h + 180) % 360, s: clampS(b.s - 25) };
+        wheelNodes[4] = { h: b.h, s: clampS(b.s - 45) };
+      } else if (wheelHarmony === 'split') {
+        wheelNodes[1] = { h: (b.h + 150) % 360, s: b.s };
+        wheelNodes[2] = { h: (b.h + 210) % 360, s: b.s };
+        wheelNodes[3] = { h: (b.h + 150) % 360, s: clampS(b.s - 25) };
+        wheelNodes[4] = { h: b.h, s: clampS(b.s - 25) };
+      } else if (wheelHarmony === 'square') {
+        wheelNodes[1] = { h: (b.h + 90) % 360, s: b.s };
+        wheelNodes[2] = { h: (b.h + 180) % 360, s: b.s };
+        wheelNodes[3] = { h: (b.h + 270) % 360, s: b.s };
+        wheelNodes[4] = { h: b.h, s: clampS(b.s - 30) };
+      } else if (wheelHarmony === 'compound') {
+        wheelNodes[1] = { h: (b.h + 30) % 360, s: b.s };
+        wheelNodes[2] = { h: (b.h + 165) % 360, s: clampS(b.s - 10) };
+        wheelNodes[3] = { h: (b.h + 195) % 360, s: clampS(b.s - 10) };
+        wheelNodes[4] = { h: (b.h + 345) % 360, s: clampS(b.s - 20) };
+      }
+    }
+
+    function setHarmony(mode) {
+      wheelHarmony = mode;
+      document.querySelectorAll('.harmony-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.harmony === mode);
+      });
+      if (mode !== 'custom') applyHarmonyFromBase();
+      drawColorWheel();
+      renderAdobeStrips();
+    }
+
+    function onBrightnessChange(val) {
+      wheelBrightness = Number(val);
+      document.getElementById('brightnessVal').textContent = `${val}%`;
+      drawColorWheel();
+      renderAdobeStrips();
+    }
+
+    function randomizeWheel() {
+      wheelNodes[0] = { h: Math.floor(Math.random() * 360), s: 45 + Math.floor(Math.random() * 50) };
+      if (wheelHarmony === 'custom') {
+        for (let i = 1; i < 5; i++) {
+          wheelNodes[i] = { h: Math.floor(Math.random() * 360), s: 30 + Math.floor(Math.random() * 65) };
+        }
+      } else {
+        applyHarmonyFromBase();
+      }
+      drawColorWheel();
+      renderAdobeStrips();
+    }
+
+    function drawColorWheel() {
+      const canvas = document.getElementById('colorWheelCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const cx = w / 2, cy = h / 2, r = (w / 2) - 8;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Rueda HSL (matiz circular + saturación radial)
+      for (let angle = 0; angle < 360; angle += 1) {
+        const start = (angle - 0.8) * Math.PI / 180;
+        const end = (angle + 0.8) * Math.PI / 180;
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        grad.addColorStop(0, hslToHex(angle, 0, wheelBrightness));
+        grad.addColorStop(1, hslToHex(angle, 100, wheelBrightness));
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      // Líneas desde el centro a cada nodo
+      wheelNodes.forEach((node, idx) => {
+        const rad = node.h * Math.PI / 180;
+        const dist = (node.s / 100) * r;
+        const nx = cx + Math.cos(rad) * dist;
+        const ny = cy + Math.sin(rad) * dist;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(nx, ny);
+        ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+        ctx.lineWidth = idx === 0 ? 2 : 1.2;
+        ctx.stroke();
+      });
+
+      // Dibujar nodos
+      wheelNodes.forEach((node, idx) => {
+        const rad = node.h * Math.PI / 180;
+        const dist = (node.s / 100) * r;
+        const nx = cx + Math.cos(rad) * dist;
+        const ny = cy + Math.sin(rad) * dist;
+        const hex = hslToHex(node.h, node.s, wheelBrightness);
+
+        ctx.beginPath();
+        ctx.arc(nx, ny, idx === 0 ? 12 : 9, 0, Math.PI * 2);
+        ctx.fillStyle = hex;
+        ctx.fill();
+        ctx.lineWidth = idx === 0 ? 3 : 2;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+      });
+    }
+
+    function getNodeHexes() {
+      return wheelNodes.map((n, i) => {
+        const lOffset = (wheelHarmony === 'monochromatic') ? [-18, -8, 0, 12, 22][i] : 0;
+        const l = Math.max(10, Math.min(92, wheelBrightness + lOffset));
+        return hslToHex(n.h, n.s, l);
+      });
+    }
+
+    function renderAdobeStrips() {
+      const strips = document.getElementById('adobeStrips');
+      if (!strips) return;
+      const hexes = getNodeHexes();
+      strips.innerHTML = hexes.map((hex, idx) => {
+        const light = isLight(hex);
+        const textCls = light ? 'text-gray-900' : 'text-white';
+        const inputBg = light ? 'bg-black/10 text-gray-900' : 'bg-white/20 text-white';
+        return `<div class="flex flex-col justify-between p-2 transition-colors" style="background:${hex}">
+          <div class="text-[10px] font-bold ${textCls} opacity-80">${idx === 0 ? 'BASE' : `T${idx+1}`}</div>
+          <div class="space-y-1.5">
+            <input type="text" value="${hex}" onchange="updateStripHex(${idx}, this.value)" class="w-full text-center font-mono text-[10px] sm:text-xs font-bold rounded py-1 ${inputBg} focus:outline-none">
+            <button type="button" onclick="copyHex('${hex}')" class="w-full text-[10px] font-semibold py-1 rounded ${light?'bg-black/10 hover:bg-black/20 text-gray-900':'bg-white/20 hover:bg-white/30 text-white'} transition">Copiar</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function updateStripHex(idx, val) {
+      const hsl = hexToHsl(val.trim());
+      if (!hsl) { renderAdobeStrips(); return; }
+      wheelNodes[idx] = { h: hsl.h, s: hsl.s };
+      if (idx === 0) {
+        wheelBrightness = Math.max(15, Math.min(85, hsl.l));
+        document.getElementById('brightnessSlider').value = wheelBrightness;
+        document.getElementById('brightnessVal').textContent = `${wheelBrightness}%`;
+        if (wheelHarmony !== 'custom') applyHarmonyFromBase();
+      }
+      drawColorWheel();
+      renderAdobeStrips();
+    }
+
+    function copyHex(hex) {
+      const ta = document.createElement('textarea');
+      ta.value = hex;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(`Color ${hex} copiado`);
+    }
+
+    function addWheelPaletteToSelection() {
+      const hexes = getNodeHexes();
+      hexes.forEach((hex, idx) => {
+        const name = `Rueda ${wheelHarmony.slice(0,4).toUpperCase()} ${idx+1}`;
+        const key = `WHEEL:${hex}:${idx}`;
+        selectedColors.set(key, { name, hex });
+      });
+      updateTray();
+      showToast('Paleta de 5 colores agregada a tu selección');
+    }
+
+    function initColorWheelEvents() {
+      const canvas = document.getElementById('colorWheelCanvas');
+      if (!canvas) return;
+      const getPos = e => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+      };
+      const startDrag = e => {
+        const { x, y } = getPos(e);
+        const cx = canvas.width / 2, cy = canvas.height / 2, r = (canvas.width / 2) - 8;
+        let hit = -1, minD = 26;
+        wheelNodes.forEach((node, idx) => {
+          const rad = node.h * Math.PI / 180;
+          const dist = (node.s / 100) * r;
+          const nx = cx + Math.cos(rad) * dist;
+          const ny = cy + Math.sin(rad) * dist;
+          const d = Math.hypot(x - nx, y - ny);
+          if (d < minD) { minD = d; hit = idx; }
+        });
+        if (hit !== -1) {
+          draggingNodeIdx = (wheelHarmony === 'custom') ? hit : 0;
+        } else {
+          draggingNodeIdx = 0;
+          moveDrag(e);
+        }
+      };
+      const moveDrag = e => {
+        if (draggingNodeIdx === -1) return;
+        e.preventDefault();
+        const { x, y } = getPos(e);
+        const cx = canvas.width / 2, cy = canvas.height / 2, r = (canvas.width / 2) - 8;
+        const dx = x - cx, dy = y - cy;
+        const dist = Math.min(r, Math.hypot(dx, dy));
+        const angle = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
+        const sat = Math.round((dist / r) * 100);
+        wheelNodes[draggingNodeIdx] = { h: Math.round(angle), s: sat };
+        if (draggingNodeIdx === 0 && wheelHarmony !== 'custom') applyHarmonyFromBase();
+        drawColorWheel();
+        renderAdobeStrips();
+      };
+      const endDrag = () => { draggingNodeIdx = -1; };
+
+      canvas.addEventListener('mousedown', startDrag);
+      window.addEventListener('mousemove', moveDrag);
+      window.addEventListener('mouseup', endDrag);
+      canvas.addEventListener('touchstart', startDrag, { passive: false });
+      window.addEventListener('touchmove', moveDrag, { passive: false });
+      window.addEventListener('touchend', endDrag);
+    }
+
+    // ==================== NAVEGACIÓN ====================
+    function goToStep(s) {
+      currentStep = s;
+      document.querySelectorAll('.step-section').forEach(sec => sec.classList.toggle('active', Number(sec.dataset.step) === s));
+      document.querySelectorAll('.nav-pill').forEach(p => {
+        const active = Number(p.dataset.step) === s;
+        p.className = active
+          ? 'nav-pill whitespace-nowrap px-3 py-1 rounded-full font-semibold bg-olive-dark text-white'
+          : 'nav-pill whitespace-nowrap px-3 py-1 rounded-full font-medium bg-olive-soft text-olive-dark hover:bg-olive-border/50';
+      });
+      const pct = Math.round(((s + 1) / (totalSteps + 1)) * 100);
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('stepStatus').textContent = s === 6 ? 'Confirmación' : `Paso ${s} de ${totalSteps}`;
+      document.getElementById('prevBtn').disabled = s === 0 || s === 6;
+      const nextBtn = document.getElementById('nextBtn');
+      if (s === 5) {
+        nextBtn.textContent = 'Enviar Cuestionario ✓';
+        nextBtn.onclick = () => submitClientQuestionnaire();
+      } else if (s === 6) {
+        nextBtn.textContent = 'Volver a Portada';
+        nextBtn.onclick = () => goToStep(0);
+      } else {
+        nextBtn.textContent = 'Siguiente →';
+        nextBtn.onclick = () => changeStep(1);
+      }
+      if (s === 5) { drawColorWheel(); renderAdobeStrips(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function changeStep(d) {
+      const next = currentStep + d;
+      if (next >= 0 && next <= totalSteps) goToStep(next);
+    }
+
+    function startNewQuestionnaire() {
+      document.getElementById('stkForm').reset();
+      clearAllColors();
+      refreshAutoMeta();
+      goToStep(0);
+    }
+
+    // ==================== DATOS, REGISTROS Y EXPORTACIÓN (SOLO ADMIN) ====================
+    function collectData() {
+      const fd = new FormData(document.getElementById('stkForm'));
+      const data = {};
+      for (const [k, v] of fd.entries()) {
+        if (!String(v).trim()) continue;
+        if (data[k]) data[k] = Array.isArray(data[k]) ? [...data[k], v] : [data[k], v];
+        else data[k] = v;
+      }
+      data.folio = document.getElementById('folioInput').value;
+      data.fechaRegistro = document.getElementById('fechaRegistro').value;
+      data.timestamp = new Date().toLocaleString('es-MX');
+      data.paletaSeleccionada = Array.from(selectedColors.values());
+      return data;
+    }
+
+    function getRecords() {
+      try { return JSON.parse(localStorage.getItem(RECORDS_KEY) || '[]'); }
+      catch { return []; }
+    }
+    async function submitClientQuestionnaire() {
+      const d = collectData();
+      if (!d.nombreProyecto || !d.telefono) {
+        showToast('Completa Nombre del proyecto y Teléfono/WhatsApp en el Paso 1');
+        goToStep(1);
+        return;
+      }
+      const list = getRecords();
+      list.unshift(d);
+      localStorage.setItem(RECORDS_KEY, JSON.stringify(list));
+
+      // Envío silencioso a Google Sheets si el administrador configuró la URL
+      if (sheetsEndpoint) {
+        try {
+          fetch(sheetsEndpoint, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(d)
+          });
+        } catch (e) { /* silencioso para el cliente */ }
+      }
+
+      document.getElementById('confirmFolio').textContent = d.folio;
+      document.getElementById('confirmTimestamp').textContent = d.timestamp;
+      incrementFolioSeq();
+      showToast(`Cuestionario enviado — Folio ${d.folio}`);
+      goToStep(6);
+    }
+
+    function formatRecordAsText(d) {
+      const out = ['STK STUDIO INGENIERÍA Y ARQUITECTURA — RESUMEN'];
+      Object.entries(d).forEach(([k, v]) => {
+        if (k === 'paletaSeleccionada') out.push(`Colores (${(v || []).length}): ${(v || []).map(c => `${c.name} ${c.hex}`).join(', ')}`);
+        else out.push(`${k}: ${Array.isArray(v) ? v.join(', ') : v}`);
+      });
+      return out.join('\n');
+    }
+    function copyCurrentAdminSummary() {
+      if (!currentAdminRecord) return;
+      const ta = document.createElement('textarea');
+      ta.value = formatRecordAsText(currentAdminRecord);
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Resumen copiado para WhatsApp / Correo');
+    }
+    function downloadFile(content, name, type) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = name;
+      a.click();
+      showToast(`Descargando ${name}`);
+    }
+    function downloadCurrentAdminTXT() {
+      if (!currentAdminRecord) return;
+      downloadFile(formatRecordAsText(currentAdminRecord), `${currentAdminRecord.folio || 'STK_Registro'}.txt`, 'text/plain');
+    }
+    function downloadCurrentAdminJSON() {
+      if (!currentAdminRecord) return;
+      downloadFile(JSON.stringify(currentAdminRecord, null, 2), `${currentAdminRecord.folio || 'STK_Registro'}.json`, 'application/json');
+    }
+
+    // ==================== PANEL INTERNO PRIVADO (ADMIN) ====================
+    function openAdminModal() {
+      const m = document.getElementById('adminModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('adminError').classList.add('hidden');
+      const input = document.getElementById('sheetsUrlInput');
+      if (input) input.value = sheetsEndpoint;
+    }
+    function closeAdminModal() {
+      const m = document.getElementById('adminModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function loginAdmin() {
+      const u = document.getElementById('adminUser').value.trim();
+      const p = document.getElementById('adminPass').value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        document.getElementById('adminError').classList.add('hidden');
+        document.getElementById('adminLoginView').classList.add('hidden');
+        document.getElementById('adminDashboardView').classList.remove('hidden');
+        renderAdminTable();
+      } else {
+        document.getElementById('adminError').classList.remove('hidden');
+      }
+    }
+    function logoutAdmin() {
+      document.getElementById('adminDashboardView').classList.add('hidden');
+      document.getElementById('adminLoginView').classList.remove('hidden');
+      document.getElementById('adminUser').value = '';
+      document.getElementById('adminPass').value = '';
+    }
+    function saveSheetsEndpoint() {
+      const val = document.getElementById('sheetsUrlInput').value.trim();
+      sheetsEndpoint = val;
+      localStorage.setItem('stkSheetsUrl', val);
+      showToast(val ? 'URL de Google Sheets guardada' : 'URL de Google Sheets eliminada');
+    }
+    function renderAdminTable() {
+      const list = getRecords();
+      document.getElementById('adminRecordCount').textContent = list.length;
+      const tbody = document.getElementById('adminRecordsBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-gray-500">Aún no hay cuestionarios enviados.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((r, i) => `
+        <tr class="${i % 2 === 0 ? 'bg-white' : 'bg-olive-soft/40'}">
+          <td class="p-2.5 font-mono font-bold text-wine">${r.folio || '-'}</td>
+          <td class="p-2.5 text-gray-600">${r.timestamp || r.fechaRegistro || '-'}</td>
+          <td class="p-2.5 font-semibold">${r.nombreProyecto || '-'}</td>
+          <td class="p-2.5">${r.telefono || '-'}</td>
+          <td class="p-2.5">${r.presupuesto || '-'}</td>
+          <td class="p-2.5">${(r.paletaSeleccionada || []).length}</td>
+          <td class="p-2.5 text-center whitespace-nowrap space-x-1">
+            <button type="button" onclick="viewRecordDetail(${i})" class="px-2 py-1 rounded bg-olive-dark text-white text-[11px] font-semibold hover:bg-olive-mid">Ver</button>
+            <button type="button" onclick="deleteRecord(${i})" class="px-2 py-1 rounded border border-wine text-wine text-[11px] font-semibold hover:bg-wine hover:text-white">Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+    function viewRecordDetail(idx) {
+      const r = getRecords()[idx];
+      if (!r) return;
+      currentAdminRecord = r;
+      document.getElementById('detailModalTitle').textContent = `Detalle — ${r.folio || 'Registro'}`;
+      let html = Object.entries(r).filter(([k]) => k !== 'paletaSeleccionada')
+        .map(([k,v]) => `<div class="grid grid-cols-3 gap-2 py-1 border-b border-gray-100"><div class="font-bold text-olive-dark">${k}</div><div class="col-span-2 break-words">${Array.isArray(v)?v.join(', '):v}</div></div>`).join('');
+      if (r.paletaSeleccionada && r.paletaSeleccionada.length) {
+        html += `<div class="pt-3"><div class="font-bold text-olive-dark mb-1.5">Paleta / Códigos HEX (${r.paletaSeleccionada.length})</div><div class="flex flex-wrap gap-1.5">${r.paletaSeleccionada.map(c => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-olive-border bg-olive-soft text-[10px]"><span class="w-3 h-3 rounded-full" style="background:${c.hex}"></span>${c.name} ${c.hex}</span>`).join('')}</div></div>`;
+      }
+      document.getElementById('detailModalContent').innerHTML = html;
+      const m = document.getElementById('detailModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeDetailModal() {
+      const m = document.getElementById('detailModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function deleteRecord(idx) {
+      const list = getRecords();
+      list.splice(idx, 1);
+      localStorage.setItem(RECORDS_KEY, JSON.stringify(list));
+      renderAdminTable();
+      showToast('Registro eliminado');
+    }
+    function exportAllJSON() {
+      downloadFile(JSON.stringify(getRecords(), null, 2), 'STK_Todos_Los_Registros.json', 'application/json');
+    }
+    function exportAllCSV() {
+      const list = getRecords();
+      if (!list.length) { showToast('No hay registros para exportar'); return; }
+      const headers = ['folio','fechaRegistro','timestamp','nombreProyecto','telefono','direccionProyecto','presupuesto','paletaSeleccionada'];
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = list.map(r => headers.map(h => h === 'paletaSeleccionada'
+        ? esc((r.paletaSeleccionada || []).map(c => `${c.name} ${c.hex}`).join(' | '))
+        : esc(Array.isArray(r[h]) ? r[h].join(', ') : r[h])
+      ).join(','));
+      downloadFile([headers.join(','), ...rows].join('\n'), 'STK_Todos_Los_Registros.csv', 'text/csv;charset=utf-8;');
+    }
+
+    // ==================== INICIALIZACIÓN ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      refreshAutoMeta();
+      initTables();
+      allPalettesCache = buildPalettesData();
+      renderAllPalettes();
+      initColorWheelEvents();
+      drawColorWheel();
+      renderAdobeStrips();
+      goToStep(0);
+    });
+  </script>
+</body>
+</html>
